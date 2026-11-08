@@ -71,3 +71,5 @@ The first commit of this project is dated 2026-11-05, inside the Kiroween 2026 s
 - Source code: [AGPL-3.0](LICENSE).
 - Art in `assets/`: [CC BY-SA 4.0](assets/LICENSE.md), with an AI-generation disclosure.
 - Everything else (documentation, the gallery page, the Kiro files): AGPL-3.0, like the source code.
+
+Built with Kiro. This is an independent project, not affiliated with or endorsed by Kiro or Amazon.
