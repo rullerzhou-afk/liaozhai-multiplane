@@ -16,4 +16,7 @@ Thumbs.db
 .idea/
 *.swp
 
+# 工作台构建前从 assets/ 同步来的素材副本
+workbench/public/assets/
+
 # 注意：.kiro/ 必须提交到仓库根目录，比赛要求，不要加到这里

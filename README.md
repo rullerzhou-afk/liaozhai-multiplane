@@ -1,175 +1,71 @@
-# Kiroween 创意探索：聊斋多层摄影工作台
+# The Painted Wall · a multiplane camera workbench
 
-这份 README 记录目前讨论的项目构想，作为后续继续讨论和设计的起点。具体故事、视觉细分、交互方式与实现方案仍待决定。
+A web workbench that revives the **multiplane camera technique from traditional cel animation production**, built for Kiroween 2026 (track: Resurrection).
 
-## 项目想法
+The story is an original adaptation of *Hua Bi* ("The Painted Wall") from Pu Songling's *Strange Tales from a Chinese Studio*: a scholar stares at a temple mural until he drifts into it, and when he comes back out, the mural has changed.
 
-做一个模拟传统多层摄影工作台的 3D 作品，让观众既能看到动画画面，也能看到制作这种动画背后的工艺。
+The multiplane camera is a shooting setup, not a drawing medium. Flat artwork is placed at different depths in front of a camera, and moving the camera produces parallax and depth. Cels (the transparent sheets that carried the drawings) are only background here. This project does not claim to reproduce the whole cel production process. The puppet-style characters, built from jointed parts with swapped faces and hair, borrow from a different traditional technique.
 
-核心关注点是：摄影机怎么运动，摄影机与不同深度的画片是什么关系，人物的坐标怎么锚定，以及逐帧动作如何形成动画。工作台本身是展示的主体，故事为画片、人物动作和镜头提供内容。
+## What you can do
 
-## 已确定
+The workbench is a small "director's classroom":
 
-- 作品单独建一个 GitHub 仓库。仓库名用英文，具体名称待定；开发期间可以先设为私有，提交前改为公开。
-- 画风参考上美影传统美术片，但不使用上美影的任何原片素材、角色或画面。
-- 人物、景片和布景全部原创，由 AI 工具绘制。
-- 开源许可证采用 AGPL-3.0，全文见 [LICENSE](LICENSE)。
-- 故事选用《聊斋志异》中的《画壁》，英文篇名 *The Painted Wall*，出自英译本 *Strange Tales from a Chinese Studio*。改编构想见下文"《画壁》改编构想"一节。
-- 人物动作采用纸偶做法：人物拆成零件，按关节支点转动，表情等变化整张换图；动画按每秒 12 帧逐帧播放。详见"人物动作做法"一节。
-- 工作台界面做成 3D 建模软件的样子，横着摆，像从另一个角度看舞台剧。详见"工作台界面"一节。
-- 技术方案：网页，3D 部分用 Three.js；界面用 React，通过 React Three Fiber 接入 Three.js，配合 drei 组件库。详见"技术方案"一节。
+1. Pick a scene, then pick one of the preset camera positions. Cameras cannot be dragged.
+2. Record a take with that camera.
+3. Arrange the takes on a timeline: reorder, delete, play the whole film.
+4. Watch the plan view (a top-down diagram) to see how the camera moves relative to the layers.
+5. Adjust seven film-look effects (grade, grain, flicker, gate weave, vignette, scratches and dust, softness) on the camera view.
 
-## 参赛信息（Kiroween 2026）
+Everything plays at 12 frames per second, frame by frame, so you see a series of still pictures rather than interpolated motion.
 
-> 以下内容整理自几个转载网站。Devpost 官方规则页（<https://kiroween.devpost.com/rules>）有人机验证，无法自动读取，需要人工打开核对，标"待核对"的条目尤其需要确认。
+## Status
 
-- **截止时间**：2026-12-04 14:00 PST，即 UTC+8 时间 12 月 5 日 06:00。
-- **新项目要求**：只接受 2026-10-30 之后新建的项目。
-- **赛道**：
-  - Resurrection：用现代工具复活已经淘汰的技术。
-  - Frankenstein：把看似不相容的技术拼进同一个应用。
-  - Skeleton Crew：一个可复用的代码骨架，并用它做出两个不同的应用。
-  - Costume Contest：界面带有万圣节风格，且风格服务于应用本身。
+Work in progress for the Kiroween 2026 deadline. Phase 1 (one temple scene, three cameras, record, arrange, play) is implemented in `workbench/`. Scenes and camera framings are still prototypes, not final shots.
 
-  本作品最贴近 Resurrection：多层摄影台是已经淘汰的动画技术。
-- **提交物**（往年规则，今年待核对）：
-  - 不超过 3 分钟的演示视频；
-  - 公开的 GitHub 仓库，带 OSI 认可的开源许可证，并在仓库 About 中可见；
-  - 仓库根目录保留 `/.kiro`，不得写进 `.gitignore`，否则可能被取消资格；
-  - 评委在评审结束前可以免费访问的可运行地址；
-  - 说明如何使用 Kiro（specs、hooks、steering、MCP 等）；
-  - 视频、项目介绍和测试说明需要有英文。
-- **往年评分**：Potential Value、Implementation、Quality and Design，各占三分之一。今年的评分细则待核对。
-- **待核对**：团队人数上限、今年的评分细则，以及是否有关于 AI 生成素材的规定。
+Known limitations right now:
 
-## 已讨论的方向
+- The interface is Chinese only. An English interface is planned.
+- The prototype's temple background plate is a trial asset that is not included in this repository yet, so a fresh clone does not build until the layered background is published.
+- Layered (separated) scene artwork and the in-world scenes are not done yet. The finished stills are in `assets/` and can be browsed in `character-gallery.html`.
 
-### 传统多层摄影工作台
+## Tech
 
-以传统多层摄影装置为参考，在 3D 空间中呈现摄影机和分布于不同深度的画片。希望能看清前景、人物和背景的层次，以及摄影机运动与画层位置变化如何影响最终画面。
+- Vite, React 19 and TypeScript (strict), state in zustand, package manager pnpm.
+- Three.js through React Three Fiber, with drei helpers.
+- Coordinates: x right, y up, z towards the camera, the wall at z = 0, units in centimetres. The camera always looks along -z and only pans and dollies, like a real multiplane stand.
+- Each scene lists its layers (far to near) and its cameras. Each camera is a pure function from frame number to camera and character state. The camera view and the plan view both read from it, so they cannot disagree.
+- In development mode the app checks every scene, camera and frame, and reports any framing that would show empty space beyond the farthest layer.
 
-原始参考：[The Walt Disney Family Museum — Multiplane Classroom Kit](https://www.waltdisney.org/multiplane-classroom-kit)。该页面介绍以多层画片和背景呈现二维动画空间深度的摄影装置及课堂套件，作为工作台结构与工艺展示的参考。
+To run it:
 
-### 把动画背后的工艺展示出来
+```
+cd workbench
+pnpm install
+pnpm dev
+```
 
-希望观众能够看到：
+## Art
 
-- 摄影机的位置和运动过程，以及镜头中的画面如何随之变化。
-- 不同深度画片之间的空间关系。
-- 人物坐标与锚点如何确定，人物如何在画层中保持位置关系。
-- 人物动作在相邻帧之间如何变化，以及逐帧画面如何连成动画。
+All characters, scenes and cover images were generated with AI image and video tools, then directed, selected and confirmed by the project team. They are not hand-painted, and many of the images still carry the C2PA Content Credentials that mark their AI origin. The look takes its cue from traditional Chinese animated films. The generation records are kept by the authors and can be provided to the contest organizers on request.
 
-这些是希望呈现的内容，具体采用何种界面、标记或操作方式尚未决定。
+Open `character-gallery.html` in a browser to see the cover options, the character sheets and the scene stills.
 
-### 故事与原创画面
+## Repository layout
 
-故事选用《聊斋志异》中的《画壁》。一个人走进寺庙壁画，出来时画已经变了：这个"会变的画"既是鬼故事，也和多层摄影台把平面画片变成纵深空间的原理互相呼应。
+| Path | Contents |
+| --- | --- |
+| `workbench/` | The web app |
+| `assets/` | Final artwork and the walking frames the workbench uses |
+| `character-gallery.html` | Cover and character gallery (Chinese captions) |
+| `.kiro/` | Kiro steering files and the phase 1 spec |
 
-人物、景片和布景自行设计，围绕《画壁》创作原创画面。动画只讲故事主干，不逐段改编完整篇章，具体见下一节。
+## Built with Kiro
 
-### 整体画风
+The project was developed in Kiro. The conventions for product, tech, structure and art workflow live in `.kiro/steering/`, and the phase 1 workbench was built from the spec in `.kiro/specs/director-classroom-phase1/` (requirements, design and tasks). Both are written in Chinese.
 
-整体视觉参考上美影传统美术片的韵味，让人物、景片和布景保持统一的手绘感。
+The first commit of this project is dated 2026-11-05, inside the Kiroween 2026 submission period.
 
-上美影传统美术片包含多种视觉语言。水墨、工笔重彩、剪纸等可以作为后续讨论方向，目前没有选定具体分支，也没有确定某一部影片作为唯一参照。可以在故事选定后，再讨论适合它的造型、线条、色彩和材质表现。
+## License
 
-## 《画壁》改编构想
-
-### 原作梗概
-
-朱孝廉与孟龙潭在京城一座寺庙里看壁画。朱孝廉盯着画上一位垂发拈花的天女出了神，身子一飘，进到了画里。在画中世界，他与天女相会，天女的同伴替她盘起了头发。随后金甲使者前来搜查"下界人"，朱孝廉躲了起来。画外，老僧敲着墙壁喊他回来，朱孝廉从画上飘了下来。再看壁画，天女的头发已经盘起，不再是垂发。老僧只说了一句："幻由人生。"
-
-### 对外讲法（候选）
-
-- 对西方评委，讲成一个"闹鬼的壁画"：一个人走进寺庙壁画，出来时，画已经变了。"会变的画"在西方万圣节里本来就是经典桥段。
-- Resurrection 赛道的一句话介绍：*A 340-year-old ghost story, a 90-year-old camera, rebuilt with a 2026 AI IDE.*
-- 主题句：老僧的"幻由人生"（*Illusion arises from the beholder*）。动画本身就是观众眼中生出来的幻觉。
-
-### 需要处理的地方
-
-- **发型的含义**：垂发变成盘发，表示天女已经出嫁，西方观众看不懂。加一行英文字幕点明；同时在工作台上演示：镜头拉开，露出壁画那一层被换成了另一张画片，让故事的揭晓和工艺的揭晓合在一起。
-- **开头十几秒**：直接给出"人走进画里、画分成好几层"的画面，不依赖观众事先读过故事。
-- **避免廉价的"东方风"**：不用铜锣音效、仿毛笔的英文字体、满屏红灯笼，保持克制。
-- **鬼气放在哪里**：金甲使者持锁链搜查、朱孝廉躲藏、老僧敲墙呼唤、壁画悄然改变。
-
-### 镜头结构（候选）
-
-动画只讲故事主干，长约 45 到 60 秒，分三个镜头，正好对应多层摄影台的三种运镜：
-
-1. **推 · 入画**：朱孝廉凝视壁画。镜头推进，平面壁画分成多层纵深，人飘进画中。
-2. **移 · 画中**：各层画片以不同速度平移。天女在前引路，朱孝廉跟随；金甲使者的身影掠过，朱孝廉躲藏。
-3. **拉 · 出画**：老僧敲墙呼唤，朱孝廉飘出。镜头拉回壁画全景，天女已经盘起了头发。
-
-相会和盘发的过程不正面表现，留在镜头之间。
-
-### 3 分钟演示视频结构（候选）
-
-| 时间 | 内容 |
-|---|---|
-| 0:00–0:15 | 开场：壁画推镜、分层、人走进画里，打出片名 |
-| 0:15–0:35 | 背景：一句话交代《聊斋》和多层摄影台；单层与多层推镜对比 |
-| 0:35–1:35 | 放映：完整播放约一分钟的动画，工作台全景与镜头画面并排 |
-| 1:35–2:25 | 工艺：暂停在某一帧，展示摄影表时间轴、画层深度、人物锚点、逐帧拖动，以及结尾的画片替换 |
-| 2:25–2:50 | Kiro：spec、hook、steering 在开发中怎么用 |
-| 2:50–3:00 | 收尾：主题句"幻由人生"和作品网址 |
-
-## 人物动作做法
-
-沿用 rullerzhou.com 首页纸偶的做法。它和上美影剪纸片的原理相同：人物由一块块带关节的零件拼成，每一帧把关节挪动一点。
-
-- **零件**：每个人物拆成 8 到 12 个透明底零件，如头、头发、躯干、手臂、腿、衣袖。
-- **rig 文件**：记录每个零件的支点坐标和可转动的角度范围，是美术绘制和程序开发之间的约定。
-- **转动零件**负责动作：身体倾斜、手臂、走路时的腿、袖子摆动，以及整个人的位移和缩放。
-- **整张换图**负责表情和形状变化：眨眼、微笑、手型，以及结尾天女的头发从垂发换成盘发。
-- **尽量避开转身**：平面零件转不出从侧脸到正脸的变化。确有需要时，画侧面、四分之三侧面、正面两三张来替换。
-- **逐帧播放**：动画按每秒 12 帧走，每一帧是一个固定姿势（各零件的角度、位置和所用的图），记录在摄影表里。观众拖动时间轴时看到的是一张张静止的画，播放时才动起来。
-- **做法和画风分开**：做法是剪纸片的做法，画面可以画成工笔重彩，贴合壁画上散花天女的样子。
-- **素材量估计**：朱孝廉、天女、金甲使者、老僧四个主要人物，零件加替换图约四五十张；孟龙潭可以只站着不动。另有各镜头的景片层。分镜定下后再细算。
-
-## 工作台界面
-
-界面参照 3D 建模软件，分五块：
-
-- **大纲**（左侧）：摄像机、前景层、中景层、后景层，每层下面挂着人物零件。
-- **三维视口**（中间）：可以绕着工作台任意旋转视角；显示摄像机和它的视野范围、各层纸片、地面网格和坐标轴。
-- **属性面板**（右侧）：显示选中对象的 X、Y、Z 坐标、转角，以及离镜头的距离。
-- **镜头画面**（视口一角）：摄像机实际拍到的画面，也就是成片。
-- **摄影表**（底部）：每帧一格，标出关键姿势所在的帧。
-
-已确定的细节：
-
-- **横着摆**：摄像机从正面拍，纸片前后排开，像从另一个角度看舞台剧。真实的多层摄影台是竖着的，摄像机在顶上往下拍，这一点在作品介绍里用一句话交代。
-- **观众可以动手**：至少能拖动纸片离镜头的远近和摄像机的位置，镜头画面实时跟着变。
-- **坐标显示**：每层纸片的坐标一直显示；零件的坐标在鼠标移上去或选中时显示；另有"显示全部坐标"的开关。
-- **单位用厘米**。
-
-## 技术方案
-
-- **网页**：评委点开链接就能看，不用安装。
-- **Three.js**：负责三维视口。摄像机视野框、地面网格、坐标轴、拖动手柄、同一场景的多视角渲染都有现成支持。
-- **React + React Three Fiber**：大纲、属性面板、摄影表等界面用 React 写，React Three Fiber 把 Three.js 场景接进 React，两边的选中和数值可以直接联动。
-- **drei**：React Three Fiber 的配套组件库，提供拖动手柄、网格、贴在物体旁的文字标签（用于显示坐标）、多视口等组件。
-- 纸偶的零件、支点和 rig 文件沿用"人物动作做法"一节的思路，零件在场景里是一张张贴图纸片。
-
-曾比较过的其他方案：Babylon.js（自带的检查面板是开发者调试用的，难以改成作品需要的样子，体积也更大）、PlayCanvas（自带编辑器面向开发者）、Unity / Godot 导出网页版（加载慢，界面不如网页原生好做）、纯 CSS 3D（难以同时呈现三维视口和镜头画面两个视角）。
-
-## 待讨论的问题
-
-- **镜头与改编细节**：是否采用下文的三镜头结构？每个镜头需要哪些画层、人物和动作？金甲使者那一段保留多少？
-- **核心演示点**：观众最该记住哪一点？候选：单层与多层的推镜对比。把镜头推向一张平面画时，远处的月亮会跟着变大；分层以后，近景很快放大，月亮几乎不动。
-- **具体美术方向**：采用哪一种传统美术片视觉语言？人物、景片与工作台本体如何协调？动作做法已定为纸偶，画面风格仍待定，候选：工笔重彩，贴合壁画上的散花天女。
-- **镜头与分层**：故事场景需要哪些画层？如何呈现摄影机运动及其与画片深度的关系？真实的工作台上，摄影机基本只做推拉，横摇靠各层画片以不同速度平移。工作台横着摆以后，是否仍遵循这一做法？
-- **"锚点"的展示**：人物关节支点已确定采用（见"人物动作做法"）。人物在画层上的坐标、定位钉对齐是否也要展示？
-- **人物锚点与逐帧动作**：锚点、坐标和帧间变化应该如何展示，观众才能看懂？
-- **摄影表**：是否把摄影表（每一帧用哪张画、放在哪一层、摄影机在什么位置）做成界面上的时间轴，把逐帧、分层和镜头运动串起来？
-- **素材清单**：每个素材的名称、所在画层、尺寸、关节支点坐标。这份清单是美术绘制和程序开发之间的约定，背景层需要真正的透明底 PNG。人物部分按"人物动作做法"中的 rig 文件来记。
-- **交互方式**：观众可以拖动纸片和摄像机（见"工作台界面"）。是否还需要一个自动演示模式，打开页面就先播一遍？
-- **部署**：网页放在哪里？候选：Cloudflare Pages，支持私有仓库；GitHub Pages 用于私有仓库需要付费。
-- **Kiro 的用法与分工**：哪些部分由 spec 驱动，哪些用 hook 和 steering？Kiro 与其他工具各负责什么？
-- **3 分钟演示视频**：视频怎么讲？如何用英文交代《聊斋志异》、上美影和多层摄影台的背景？
-- **美术素材授权**：仓库整体采用 AGPL-3.0，美术素材是否单独授权（例如 CC BY-NC-SA 4.0）？比赛是否接受这种分开授权，需要核对官方规则。
-- **作品范围**：首个版本呈现多长的片段、多少画层和多少动作？建议先定上限，比如 1 个镜头、4 到 5 层、1 个人物、十几帧动作，加上工作台全景和镜头画面两个视图。
-
-## 当前记录边界
-
-比赛规则已整理在"参赛信息"一节，其中部分条目仍待核对。技术方案已确定，见"技术方案"一节；开发排期尚未确定，也还没有完成任何开发。后续确定的内容可以继续补充到本文件。项目介绍需要英文版，提交前另写。
+- Source code: [AGPL-3.0](LICENSE).
+- Art in `assets/`: [CC BY-SA 4.0](assets/LICENSE.md), with an AI-generation disclosure.

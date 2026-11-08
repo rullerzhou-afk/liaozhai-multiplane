@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>画壁 · 封面与设定集</title>
+  <style>
+    :root {
+      --paper: #f6f1e9;
+      --ink: #302d28;
+      --muted: #756f65;
+      --line: #dcd5c9;
+      --green: #45665c;
+      --red: #a0523d;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box; }
+    html { scrollbar-gutter: stable; }
+    body { margin: 0; }
+    body.viewer-open { overflow: hidden; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; cursor: pointer; }
+    a { color: inherit; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #ad7552; outline-offset: 5px; }
+    .page { max-width: 1400px; margin: auto; padding: 44px 44px 24px; }
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+    .eyebrow { margin: 0 0 10px; color: var(--green); font-size: 12px; letter-spacing: .2em; }
+    h1 { margin: 0; font: 500 clamp(32px, 3.3vw, 46px)/1.25 "Songti SC", "STSong", "Noto Serif CJK SC", serif; letter-spacing: .08em; }
+    .intro { margin: 14px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .collection-count { color: var(--muted); font-size: 13px; white-space: nowrap; padding-bottom: 4px; }
+    .collection-count strong { color: var(--green); font-size: 24px; font-weight: 500; margin-right: 7px; }
+    .collection-count { display: flex; flex-wrap: wrap; gap: 12px; }
+    .collection-count span + span { margin-left: 18px; }
+    .section-heading { display: flex; align-items: baseline; gap: 18px; margin: 0 0 18px; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .maidens-heading { margin-top: 46px; }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
+    .cover-section { margin-bottom: 46px; }
+    .shot-concepts-section { grid-template-columns: minmax(0, 1fr); margin-bottom: 46px; }
+    .cover-card .sheet-link { aspect-ratio: 16 / 9; }
+    .cover-card .caption-top { flex-wrap: wrap; }
+    .cover-card .description { margin-left: 0; }
+    .cover-download { display: inline-block; margin-top: 13px; color: var(--green); font-size: 13px; text-underline-offset: 4px; }
+    .portrait-gallery { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+    .portrait-gallery .sheet-link { aspect-ratio: 2 / 3; }
+    .portrait-gallery .caption { padding: 16px 15px; }
+    .portrait-gallery .caption-top { flex-wrap: wrap; gap: 9px; }
+    .portrait-gallery h3 { margin: 0; font: 500 20px/1.3 "Songti SC", "STSong", serif; }
+    .portrait-gallery .description { margin-left: 0; }
+    .character { min-width: 0; background: #fffdf9; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .sheet-link { display: block; position: relative; background: #f9e9dd; aspect-ratio: 3 / 2; cursor: zoom-in; }
+    .sheet-link img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .expand-hint { position: absolute; right: 14px; bottom: 14px; display: flex; align-items: center; gap: 7px; padding: 7px 11px; border: 1px solid #fff8; border-radius: 30px; background: #fffdf4e8; color: #494239; font-size: 12px; transition: background .15s; }
+    .sheet-link:hover .expand-hint { background: #fff; }
+    .expand-hint svg { width: 14px; height: 14px; }
+    .caption { padding: 19px 22px 20px; border-top: 1px solid #e8ded1; }
+    .caption-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .character-name { display: flex; align-items: baseline; gap: 12px; }
+    .index { font-size: 11px; color: var(--red); font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+    h2 { margin: 0; font: 500 23px/1.3 "Songti SC", "STSong", serif; letter-spacing: .06em; }
+    .version { font-size: 11px; color: var(--green); padding: 5px 9px; background: #edf1eb; border-radius: 5px; white-space: nowrap; }
+    .description { color: var(--muted); margin: 9px 0 0 29px; font-size: 13px; line-height: 1.6; }
+    footer { display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 12px; line-height: 1.7; padding: 27px 0 3px; }
+    footer span:last-child { text-align: right; }
+    noscript p { padding: 16px; background: #eee5d7; }
+    dialog {
+      position: fixed; inset: 0; margin: auto; width: calc(100% - 32px); height: calc(100dvh - 32px);
+      max-width: none; max-height: none; padding: 0; border: 1px solid #55534c; border-radius: 13px;
+      color: #f1eee8; background: #252623; box-shadow: 0 20px 100px #0005;
+    }
+    dialog::backdrop { background: #151713e8; }
+    .viewer-shell { height: 100%; display: flex; flex-direction: column; }
+    .viewer-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 15px 20px; border-bottom: 1px solid #ffffff20; flex-shrink: 0; }
+    .viewer-title-wrap { display: flex; align-items: baseline; gap: 13px; min-width: 0; }
+    #viewer-title { font: 500 22px/1.4 "Songti SC", "STSong", serif; margin: 0; white-space: nowrap; }
+    #viewer-version { color: #b6b7ae; font-size: 12px; }
+    .viewer-actions { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
+    .viewer-button, .original-link { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 12px; color: #e7e7dd; border: 1px solid #ffffff35; background: #ffffff07; border-radius: 7px; font-size: 12px; text-decoration: none; }
+    .viewer-button:hover, .original-link:hover { background: #ffffff18; }
+    .viewer-button:disabled { opacity: .35; cursor: default; }
+    .icon-button { width: 36px; padding: 0; }
+    .viewer-button svg { width: 18px; height: 18px; }
+    .close-button { background: #ffffff16; margin-left: 7px; }
+    .viewer-stage { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; position: relative; }
+    .image-canvas { display: flex; align-items: center; justify-content: center; min-width: 100%; min-height: 100%; width: max-content; padding: 24px; }
+    .image-canvas[hidden] { display: none; }
+    #viewer-image { display: block; flex: none; height: auto; max-width: none; user-select: none; -webkit-user-drag: none; }
+    .can-pan #viewer-image { cursor: grab; }
+    .is-dragging #viewer-image { cursor: grabbing; }
+    .viewer-bottom { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 20px; border-top: 1px solid #ffffff20; }
+    .navigation, .zoom-tools { display: flex; align-items: center; gap: 8px; }
+    #viewer-counter { color: #c7c7bd; font-size: 12px; min-width: 42px; text-align: center; font-variant-numeric: tabular-nums; }
+    #zoom-label { min-width: 45px; color: #e6e6df; font-size: 12px; text-align: center; font-variant-numeric: tabular-nums; }
+    .keyboard-hint { margin: 0; color: #b6b7ae; font-size: 12px; }
+    .viewer-error { display: none; margin: 30px; color: #f2c2a6; line-height: 1.8; }
+    .viewer-error.is-visible { display: block; }
+    @media (min-width: 761px) and (max-width: 1199px) {
+      .portrait-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .page { padding: 28px 18px 18px; }
+      .page-header { display: block; margin-bottom: 24px; }
+      h1 { font-size: 31px; }
+      .eyebrow { font-size: 10px; }
+      .collection-count { padding-top: 12px; font-size: 11px; }
+      .collection-count strong { font-size: 22px; }
+      .gallery { grid-template-columns: 1fr; gap: 22px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 8px; }
+      .caption { padding: 16px 17px; }
+      h2 { font-size: 22px; }
+      .description { font-size: 12px; }
+      footer { flex-direction: column; gap: 5px; padding-top: 23px; }
+      footer span:last-child { text-align: left; }
+      dialog { width: calc(100% - 12px); height: calc(100dvh - 12px); border-radius: 10px; }
+      .viewer-header { padding: 12px; gap: 8px; }
+      .viewer-title-wrap { display: block; }
+      #viewer-title { font-size: 20px; }
+      #viewer-version { display: block; margin-top: 2px; font-size: 11px; }
+      .viewer-actions { gap: 5px; }
+      .original-link { padding: 0 9px; }
+      .close-button { margin-left: 2px; }
+      .viewer-bottom { padding: 10px; flex-wrap: wrap; justify-content: center; gap: 9px 18px; }
+      .keyboard-hint { display: none; }
+      .viewer-button { height: 36px; padding: 0 9px; }
+      .icon-button { padding: 0; }
+      .zoom-tools { gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">画壁 · THE PAINTED WALL</p>
+        <h1>封面与设定集</h1>
+        <p class="intro">已确认的封面、镜头画稿、人物、壁画与画中世界。点击图片，放大查看完整画面。</p>
+      </div>
+      <div class="collection-count"><span><strong>02</strong>版封面</span><span><strong>02</strong>张镜头画稿</span><span><strong>04</strong>张设定板</span><span><strong>04</strong>位仕女</span><span><strong>05</strong>张场景与壁画</span></div>
+    </header>
+
+    <div class="section-heading"><h2 id="cover-title">封面方案</h2><p>两版画稿均已确认 · 作品与 YouTube 封面最终选用方案 B</p></div>
+    <section class="gallery cover-section" aria-labelledby="cover-title">
+      <article class="character cover-card" data-name="封面 A · 廊中仙境" data-version="画稿已确认 · 1920 × 1080 · 备选">
+        <a class="sheet-link" href="assets/scenes/painted-wall-cover-final.png" target="_blank" rel="noopener" aria-label="放大查看封面方案 A 廊中仙境">
+          <img src="assets/scenes/painted-wall-cover-final.png" width="1920" height="1080" alt="封面方案 A 廊中仙境：含光在左侧俯望并轻点长廊，朱孝廉立于廊中，右侧两层仙宫楼阁隐于青蓝云山，前景有灰瓦屋檐、莲池和三只仙鹤" decoding="async" fetchpriority="high">
+          <span class="expand-hint" aria-hidden="true">＋ 点击放大</span>
+        </a>
+        <div class="caption">
+          <div class="caption-top"><div class="character-name"><h2>A · 廊中仙境</h2></div><span class="version">画稿已确认</span></div>
+          <p class="description">2026 年 11 月 8 日确认 · 1920 × 1080<br>神女轻点长廊，仙鹤与两层楼阁相映。</p>
+          <a class="cover-download" href="assets/scenes/painted-wall-cover-final.png" download="painted-wall-cover-a-1920x1080.png">下载方案 A 原图 PNG ↓</a>
+        </div>
+      </article>
+      <article class="character cover-card" data-name="封面 B · 云上对视" data-version="画稿已确认 · 1672 × 941 · 最终选用">
+        <a class="sheet-link" href="assets/scenes/painted-wall-cover-eye-contact-final.png" target="_blank" rel="noopener" aria-label="放大查看封面方案 B 云上对视">
+          <img src="assets/scenes/painted-wall-cover-eye-contact-final.png" width="1672" height="941" alt="封面方案 B 云上对视：含光俯身注视站在暖云上的朱孝廉，朱孝廉仰头回应，右侧曲廊以一格浅台阶收尾，远亭与青蓝云山相衬" decoding="async">
+          <span class="expand-hint" aria-hidden="true">＋ 点击放大</span>
+        </a>
+        <div class="caption">
+          <div class="caption-top"><div class="character-name"><h2>B · 云上对视</h2></div><span class="version">画稿已确认</span></div>
+          <p class="description">2026 年 11 月 8 日确认 · 1672 × 941<br>神女与书生对视，曲廊一阶落入暖云。</p>
+          <a class="cover-download" href="assets/scenes/painted-wall-cover-eye-contact-final.png" download="painted-wall-cover-b-eye-contact.png">下载方案 B 原图 PNG ↓</a>
+        </div>
+      </article>
+    </section>
+
+    <div class="section-heading"><h2 id="shot-concepts-title">镜头画稿</h2><p>已确认的静态镜头概念</p></div>
+    <section class="gallery shot-concepts-section" aria-labelledby="shot-concepts-title">
+      <article class="character cover-card" data-name="含光 · 正面嗅莲" data-version="已定稿 · 1672 × 941">
+        <a class="sheet-link" href="assets/scenes/lotus-scent-front-final.png" target="_blank" rel="noopener" aria-label="放大查看含光正面嗅莲定稿">
+          <img src="assets/scenes/lotus-scent-front-final.png" width="1672" height="941" alt="含光正面嗅莲：双眼低垂，细线鼻尖轻近层叠的浅粉荷花，黑色长发与金色圆环耳饰衬在暖白背景前" loading="lazy" decoding="async">
+          <span class="expand-hint" aria-hidden="true">＋ 点击放大</span>
+        </a>
+        <div class="caption">
+          <div class="caption-top"><div class="character-name"><h2>含光 · 正面嗅莲</h2></div><span class="version">已定稿</span></div>
+          <p class="description">2026 年 11 月 8 日确认 · 1672 × 941<br>低眉嗅莲，温柔而沉静。</p>
+          <a class="cover-download" href="assets/scenes/lotus-scent-front-final.png" download="hanguang-lotus-scent-final.png">下载定稿原图 PNG ↓</a>
+        </div>
+      </article>
+      <article id="lotus-world-final" class="character cover-card" data-name="一花一世界" data-version="已定稿 · 1672 × 941">
+        <a class="sheet-link" href="assets/scenes/lotus-inner-world-final.png" target="_blank" rel="noopener" aria-label="放大查看一花一世界定稿">
+          <img src="assets/scenes/lotus-inner-world-final.png" width="1672" height="941" alt="一花一世界：完整的浅粉荷花托着花心里的青蓝群山、卷云、小亭、土黄曲廊与深青水面，花托和短梗可见，周围留有暖白背景" loading="lazy" decoding="async">
+          <span class="expand-hint" aria-hidden="true">＋ 点击放大</span>
+        </a>
+        <div class="caption">
+          <div class="caption-top"><div class="character-name"><h2>一花一世界</h2></div><span class="version">已定稿</span></div>
+          <p class="description">2026 年 11 月 8 日确认 · 1672 × 941<br>莲瓣舒展，花心藏着云山与曲廊。</p>
+          <a class="cover-download" href="assets/scenes/lotus-inner-world-final.png" download="lotus-inner-world-final.png">下载定稿原图 PNG ↓</a>
+        </div>
+      </article>
+    </section>
+
+    <div class="section-heading"><h2 id="main-characters-title">主要人物</h2><p>完整人物与服饰设定板</p></div>
+    <section class="gallery" aria-labelledby="main-characters-title">
+      <article class="character" data-name="含光" data-version="正式设定 · 浅裙版">
+        <a class="sheet-link" href="assets/characters/tiannv-character-sheet-final.png" target="_blank" rel="noopener" aria-label="放大查看含光设定图">
+          <img src="assets/characters/tiannv-character-sheet-final.png" width="1536" height="1024" alt="含光完整设定板：正侧背、面容发型、服饰层次、披帛与首饰细节" decoding="async">
+          <span class="expand-hint" aria-hidden="true">＋ 点击放大</span>
+        </a>
+        <div class="caption">
+          <div class="caption-top"><div class="character-name"><span class="index">01</span><h2>含光</h2></div><span class="version">正式设定</span></div>
+          <p class="description">画中天女 · 象牙白长裙与双色披帛</p>
+        </div>
+      </article>
+      <article class="character" data-name="朱孝廉" data-version="正式设定 · 软靴版">
+        <a class="sheet-link" href="assets/characters/zhu-xiaolian-character-sheet-final.png" target="_blank" rel="noopener" aria-label="放大查看朱孝廉设定图">
+          <img src="assets/characters/zhu-xiaolian-character-sheet-final.png" width="1536" height="1024" alt="朱孝廉完整设定板：正侧背、面容巾帽、服饰结构、腰带、手与软靴" decoding="async">
+          <span class="expand-hint" aria-hidden="true">＋ 点击放大</span>
+        </a>
+        <div class="caption">
+          <div class="caption-top"><div class="character-name"><span class="index">02</span><h2>朱孝廉</h2></div><span class="version">正式设定</span></div>
+          <p class="description">凡人书生 · 青灰长袍与深灰软靴</p>
+        </div>
+      </article>
+      <article class="character" data-name="老僧" data-version="正式设定 · 设定板首稿">
+        <a class="sheet-link" href="assets/characters/old-monk-character-sheet-final.png" target="_blank" rel="noopener" aria-label="放大查看老僧设定图">
+          <img src="assets/characters/old-monk-character-sheet-final.png" width="1536" height="1024" alt="老僧完整设定板：正侧背、面容、袈裟格纹、手与低帮圆口布鞋" loading="lazy" decoding="async">
+          <span class="expand-hint" aria-hidden="true">＋ 点击放大</span>
+        </a>
+        <div class="caption">
+          <div class="caption-top"><div class="character-name"><span class="index">03</span><h2>老僧</h2></div><span class="version">正式设定</span></div>
+          <p class="description">寺中老僧 · 灰褐僧袍与赭棕格纹袈裟</p>
+        </div>
+      </article>
+      <article class="character" data-name="金甲使者" data-version="正式设定 · 完整设定板第二稿">
+        <a class="sheet-link" href="assets/characters/golden-messenger-character-sheet-final.png" target="_blank" rel="noopener" aria-label="放大查看金甲使者设定图">
+          <img src="assets/characters/golden-messenger-character-sheet-final.png" width="1536" height="1024" alt="金甲使者完整设定板：正侧背、面容冠盔、冠甲结构、腰带甲裙、手靴与色卡" loading="lazy" decoding="async">
+          <span class="expand-hint" aria-hidden="true">＋ 点击放大</span>
+        </a>
+        <div class="caption">
+          <div class="caption-top"><div class="character-name"><span class="index">04</span><h2>金甲使者</h2></div><span class="version">正式设定</span></div>
+          <p class="description">壁中使者 · 青面獠牙、金甲与赭红内衬</p>
+        </div>
+      </article>
+    </section>
+
+    <div class="section-heading maidens-heading"><h2 id="maidens-title">画中仕女</h2><p>四位仕女 · 已确认的单张造型</p></div>
+    <section class="gallery portrait-gallery" aria-labelledby="maidens-title">
+      <article class="character" data-name="浅赭 · 温婉" data-version="已确认造型 · 去外纱袍版">
+        <a class="sheet-link" href="assets/characters/maiden-01-ochre-character-design-confirmed.png" target="_blank" rel="noopener" aria-label="放大查看浅赭温婉仕女造型">
+          <img src="assets/characters/maiden-01-ochre-character-design-confirmed.png" width="1024" height="1536" alt="浅赭温婉仕女：低垂簪花发式、米白交领长袖、青绿裙带与浅赭长裙，无外袍" loading="lazy" decoding="async">
+          <span class="expand-hint" aria-hidden="true">＋ 点击放大</span>
+        </a>
+        <div class="caption">
+          <div class="caption-top"><div class="character-name"><span class="index">①</span><h3>浅赭 · 温婉</h3></div><span class="version">已确认造型</span></div>
+          <p class="description">低垂簪花 · 米白交领与浅赭裙</p>
+        </div>
+      </article>
+      <article class="character" data-name="灰青 · 清静" data-version="已确认造型 · 侧插木簪版">
+        <a class="sheet-link" href="assets/characters/maiden-02-jade-character-design-confirmed.png" target="_blank" rel="noopener" aria-label="放大查看灰青清静仕女造型">
+          <img src="assets/characters/maiden-02-jade-character-design-confirmed.png" width="1024" height="1536" alt="灰青清静仕女：高髻侧插素木簪、象牙白无袖衣、灰青裙与浅赭披帛，侧坐石台" loading="lazy" decoding="async">
+          <span class="expand-hint" aria-hidden="true">＋ 点击放大</span>
+        </a>
+        <div class="caption">
+          <div class="caption-top"><div class="character-name"><span class="index">②</span><h3>灰青 · 清静</h3></div><span class="version">已确认造型</span></div>
+          <p class="description">高髻素簪 · 灰青裙与侧坐姿态</p>
+        </div>
+      </article>
+      <article class="character" data-name="石蓝 · 灵动" data-version="已确认造型 · 长披帛版">
+        <a class="sheet-link" href="assets/characters/maiden-03-blue-character-design-confirmed.png" target="_blank" rel="noopener" aria-label="放大查看石蓝灵动仕女造型">
+          <img src="assets/characters/maiden-03-blue-character-design-confirmed.png" width="1024" height="1536" alt="石蓝灵动仕女：双垂髻、藕灰短袖外衣与米白长袖内衣、石蓝裙、浅青绿长披帛" loading="lazy" decoding="async">
+          <span class="expand-hint" aria-hidden="true">＋ 点击放大</span>
+        </a>
+        <div class="caption">
+          <div class="caption-top"><div class="character-name"><span class="index">③</span><h3>石蓝 · 灵动</h3></div><span class="version">已确认造型</span></div>
+          <p class="description">双垂髻 · 内外袖层次与长披帛</p>
+        </div>
+      </article>
+      <article class="character" data-name="赭红 · 从容" data-version="已确认造型 · 自然外披版">
+        <a class="sheet-link" href="assets/characters/maiden-04-russet-character-design-confirmed.png" target="_blank" rel="noopener" aria-label="放大查看赭红从容仕女造型">
+          <img src="assets/characters/maiden-04-russet-character-design-confirmed.png" width="1024" height="1536" alt="赭红从容仕女：侧倾发髻与小插梳、赭红外衣分开垂落、灰绿内裙，身前没有交叉绞叠" loading="lazy" decoding="async">
+          <span class="expand-hint" aria-hidden="true">＋ 点击放大</span>
+        </a>
+        <div class="caption">
+          <div class="caption-top"><div class="character-name"><span class="index">④</span><h3>赭红 · 从容</h3></div><span class="version">已确认造型</span></div>
+          <p class="description">侧髻小梳 · 赭红外披与灰绿裙</p>
+        </div>
+      </article>
+    </section>
+
+
+    <div class="section-heading maidens-heading"><h2 id="scenes-title">壁画与场景</h2><p>五张已确认设定 · 点击查看完整原图</p></div>
+    <section class="gallery" aria-labelledby="scenes-title">
+      <article class="character" id="mural-final" data-name="六人群像" data-version="已定稿">
+        <a class="sheet-link" href="assets/scenes/mural-six-women-final.png?v=20261108-pose15" target="_blank" rel="noopener" aria-label="放大查看六人群像设定图">
+          <img src="assets/scenes/mural-six-women-final.png?v=20261108-pose15" width="1231" height="1277" alt="六人群像：含光持莲回眸 · 保留原群像仪态与呼应" loading="lazy" decoding="async">
+          <span class="expand-hint" aria-hidden="true">＋ 点击放大</span>
+        </a>
+        <div class="caption"><div class="caption-top"><div class="character-name"><span class="index">10</span><h2>六人群像</h2></div><span class="version">已定稿</span></div><p class="description">含光持莲回眸 · 保留原群像仪态与呼应</p></div>
+      </article>
+      <article class="character" id="temple-final" data-name="寺庙 · 观画" data-version="已定稿">
+        <a class="sheet-link" href="assets/scenes/temple-interior-final.png?v=20261108-mural7" target="_blank" rel="noopener" aria-label="放大查看寺庙 · 观画设定图">
+          <img src="assets/scenes/temple-interior-final.png?v=20261108-mural7" width="1448" height="1086" alt="寺庙 · 观画：新版群像已同步 · 旧矿物色壁画与书生" loading="lazy" decoding="async">
+          <span class="expand-hint" aria-hidden="true">＋ 点击放大</span>
+        </a>
+        <div class="caption"><div class="caption-top"><div class="character-name"><span class="index">11</span><h2>寺庙 · 观画</h2></div><span class="version">已定稿</span></div><p class="description">新版群像已同步 · 旧矿物色壁画与书生</p></div>
+      </article>
+      <article class="character" data-name="画中仙境 · 总览" data-version="已定稿">
+        <a class="sheet-link" href="assets/scenes/painted-world-fairyland-overview-final.png" target="_blank" rel="noopener" aria-label="放大查看画中仙境 · 总览设定图">
+          <img src="assets/scenes/painted-world-fairyland-overview-final.png" width="1536" height="1024" alt="画中仙境 · 总览：青蓝云山、莲池与可通行的土黄曲廊" loading="lazy" decoding="async">
+          <span class="expand-hint" aria-hidden="true">＋ 点击放大</span>
+        </a>
+        <div class="caption"><div class="caption-top"><div class="character-name"><span class="index">12</span><h2>画中仙境 · 总览</h2></div><span class="version">已定稿</span></div><p class="description">青蓝云山、莲池与可通行的土黄曲廊</p></div>
+      </article>
+      <article class="character" data-name="土黄长廊 · 近景" data-version="已定稿">
+        <a class="sheet-link" href="assets/scenes/painted-world-fairyland-corridor-close-final.png" target="_blank" rel="noopener" aria-label="放大查看土黄长廊 · 近景设定图">
+          <img src="assets/scenes/painted-world-fairyland-corridor-close-final.png" width="1672" height="941" alt="土黄长廊 · 近景：含光与朱孝廉沿廊同行" loading="lazy" decoding="async">
+          <span class="expand-hint" aria-hidden="true">＋ 点击放大</span>
+        </a>
+        <div class="caption"><div class="caption-top"><div class="character-name"><span class="index">13</span><h2>土黄长廊 · 近景</h2></div><span class="version">已定稿</span></div><p class="description">含光与朱孝廉沿廊同行</p></div>
+      </article>
+      <article class="character" data-name="画中仙境 · 远景" data-version="已定稿">
+        <a class="sheet-link" href="assets/scenes/painted-world-fairyland-wide-final.png" target="_blank" rel="noopener" aria-label="放大查看画中仙境 · 远景设定图">
+          <img src="assets/scenes/painted-world-fairyland-wide-final.png" width="1672" height="941" alt="画中仙境 · 远景：曲廊入云 · 莲池与四只仙鹤" loading="lazy" decoding="async">
+          <span class="expand-hint" aria-hidden="true">＋ 点击放大</span>
+        </a>
+        <div class="caption"><div class="caption-top"><div class="character-name"><span class="index">14</span><h2>画中仙境 · 远景</h2></div><span class="version">已定稿</span></div><p class="description">曲廊入云 · 莲池与四只仙鹤</p></div>
+      </article>
+    </section>
+    <footer><span>美术由 AI 生成 · AI-generated artwork · CC BY-SA 4.0，说明见 assets/LICENSE.md</span></footer>
+    <noscript><p>点击图片可以直接打开原图；启用浏览器的 JavaScript 后，可以在页面内放大与切换。</p></noscript>
+  </main>
+
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-shell">
+      <header class="viewer-header">
+        <div class="viewer-title-wrap"><h2 id="viewer-title">人物设定</h2><span id="viewer-version"></span></div>
+        <div class="viewer-actions">
+          <a id="original-link" class="original-link" target="_blank" rel="noopener">单独打开原图 ↗</a>
+          <button id="close-viewer" class="viewer-button icon-button close-button" type="button" aria-label="关闭大图" title="关闭（Esc）">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="viewer-stage" id="viewer-stage" tabindex="0" aria-label="图片查看区域，放大后可滚动或拖动查看">
+        <div class="image-canvas" id="image-canvas"><img id="viewer-image" alt="" draggable="false"></div>
+        <p class="viewer-error" id="viewer-error" role="alert">图片暂时无法显示，请关闭大图后重试，或使用“单独打开原图”。</p>
+      </div>
+      <div class="viewer-bottom">
+        <div class="navigation">
+          <button id="previous-image" class="viewer-button icon-button" type="button" aria-label="上一张设定图" title="上一张（←）">←</button>
+          <span id="viewer-counter" aria-live="polite"></span>
+          <button id="next-image" class="viewer-button icon-button" type="button" aria-label="下一张设定图" title="下一张（→）">→</button>
+        </div>
+        <p class="keyboard-hint">← → 切换 · Esc 关闭 · 放大后可拖动查看</p>
+        <div class="zoom-tools">
+          <button id="zoom-out" class="viewer-button icon-button" type="button" aria-label="缩小图片">−</button>
+          <span id="zoom-label" aria-live="polite"></span>
+          <button id="zoom-in" class="viewer-button icon-button" type="button" aria-label="放大图片">＋</button>
+          <button id="actual-size" class="viewer-button" type="button">原尺寸</button>
+          <button id="fit-image" class="viewer-button" type="button">适应窗口</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const cards = [...document.querySelectorAll('.character')];
+      const items = cards.map(card => ({
+        name: card.dataset.name,
+        version: card.dataset.version,
+        link: card.querySelector('.sheet-link'),
+        src: card.querySelector('.sheet-link').href,
+        alt: card.querySelector('img').alt
+      }));
+      const viewer = document.getElementById('viewer');
+      const stage = document.getElementById('viewer-stage');
+      const image = document.getElementById('viewer-image');
+      const canvas = document.getElementById('image-canvas');
+      const error = document.getElementById('viewer-error');
+      const closeButton = document.getElementById('close-viewer');
+      const zoomIn = document.getElementById('zoom-in');
+      const zoomOut = document.getElementById('zoom-out');
+      let current = 0;
+      let scale = 1;
+      let fitMode = true;
+      let returnFocus = null;
+      let drag = null;
+
+      if (typeof viewer.showModal !== 'function') return;
+
+      function fitScale() {
+        if (!image.naturalWidth) return 1;
+        return Math.min(1, Math.max(.05, (stage.clientWidth - 48) / image.naturalWidth), Math.max(.05, (stage.clientHeight - 48) / image.naturalHeight));
+      }
+
+      function applyScale(value) {
+        if (!image.naturalWidth) return;
+        scale = Math.max(.05, Math.min(3, value));
+        image.style.width = `${Math.round(image.naturalWidth * scale)}px`;
+        document.getElementById('zoom-label').textContent = `${Math.round(scale * 100)}%`;
+        zoomIn.disabled = scale >= 3;
+        zoomOut.disabled = scale <= .05;
+        requestAnimationFrame(() => {
+          stage.scrollLeft = Math.max(0, (stage.scrollWidth - stage.clientWidth) / 2);
+          stage.scrollTop = Math.max(0, (stage.scrollHeight - stage.clientHeight) / 2);
+          stage.classList.toggle('can-pan', stage.scrollWidth > stage.clientWidth || stage.scrollHeight > stage.clientHeight);
+        });
+      }
+
+      function fitImage() {
+        fitMode = true;
+        applyScale(fitScale());
+      }
+
+      function display(index) {
+        current = (index + items.length) % items.length;
+        const item = items[current];
+        fitMode = true;
+        error.classList.remove('is-visible');
+        canvas.hidden = false;
+        document.getElementById('viewer-title').textContent = item.name;
+        document.getElementById('viewer-version').textContent = item.version;
+        document.getElementById('viewer-counter').textContent = `${current + 1} / ${items.length}`;
+        document.getElementById('original-link').href = item.src;
+        document.getElementById('zoom-label').textContent = '…';
+        zoomIn.disabled = true;
+        zoomOut.disabled = true;
+        image.style.visibility = 'hidden';
+        image.alt = item.alt;
+        image.src = item.src;
+        if (image.complete && image.naturalWidth) imageReady();
+      }
+
+      function imageReady() {
+        if (!viewer.open) return;
+        image.style.visibility = 'visible';
+        fitImage();
+      }
+
+      image.addEventListener('load', imageReady);
+      image.addEventListener('error', () => {
+        canvas.hidden = true;
+        error.classList.add('is-visible');
+        document.getElementById('zoom-label').textContent = '—';
+      });
+
+      items.forEach((item, index) => item.link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        returnFocus = item.link;
+        viewer.showModal();
+        document.body.classList.add('viewer-open');
+        display(index);
+        closeButton.focus({ preventScroll: true });
+      }));
+
+      function changeZoom(multiplier) { fitMode = false; applyScale(scale * multiplier); }
+      closeButton.addEventListener('click', () => viewer.close());
+      viewer.addEventListener('close', () => {
+        document.body.classList.remove('viewer-open');
+        drag = null;
+        stage.classList.remove('is-dragging');
+        if (returnFocus) returnFocus.focus({ preventScroll: true });
+      });
+      viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+      document.getElementById('previous-image').addEventListener('click', () => display(current - 1));
+      document.getElementById('next-image').addEventListener('click', () => display(current + 1));
+      document.getElementById('fit-image').addEventListener('click', fitImage);
+      document.getElementById('actual-size').addEventListener('click', () => { fitMode = false; applyScale(1); });
+      zoomIn.addEventListener('click', () => changeZoom(1.25));
+      zoomOut.addEventListener('click', () => changeZoom(.8));
+
+      viewer.addEventListener('keydown', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === 'ArrowRight') { event.preventDefault(); display(current + 1); }
+        else if (event.key === 'ArrowLeft') { event.preventDefault(); display(current - 1); }
+        else if (event.key === '+' || event.key === '=') { event.preventDefault(); changeZoom(1.25); }
+        else if (event.key === '-') { event.preventDefault(); changeZoom(.8); }
+        else if (event.key === '0') { event.preventDefault(); fitImage(); }
+      });
+
+      stage.addEventListener('pointerdown', event => {
+        if (event.pointerType !== 'mouse' || event.button !== 0 || event.target !== image || !stage.classList.contains('can-pan')) return;
+        event.preventDefault();
+        drag = { x: event.clientX, y: event.clientY, left: stage.scrollLeft, top: stage.scrollTop, id: event.pointerId };
+        stage.setPointerCapture(event.pointerId);
+        stage.classList.add('is-dragging');
+      });
+      stage.addEventListener('pointermove', event => {
+        if (!drag) return;
+        stage.scrollLeft = drag.left - (event.clientX - drag.x);
+        stage.scrollTop = drag.top - (event.clientY - drag.y);
+      });
+      function stopDrag() { drag = null; stage.classList.remove('is-dragging'); }
+      stage.addEventListener('pointerup', stopDrag);
+      stage.addEventListener('pointercancel', stopDrag);
+      stage.addEventListener('lostpointercapture', stopDrag);
+      new ResizeObserver(() => { if (viewer.open && fitMode) fitImage(); }).observe(stage);
+    })();
+  </script>
+</body>
+</html>
