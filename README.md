@@ -4,7 +4,7 @@ A web workbench that revives the **multiplane camera technique from traditional 
 
 The story is an original adaptation of *Hua Bi* ("The Painted Wall") from Pu Songling's *Strange Tales from a Chinese Studio*: a scholar stares at a temple mural until he drifts into it, and when he comes back out, the mural has changed.
 
-The multiplane camera is a shooting setup, not a drawing medium. Flat artwork is placed at different depths in front of a camera, and moving the camera produces parallax and depth. Cels (the transparent sheets that carried the drawings) are only background here. This project does not claim to reproduce the whole cel production process. The puppet-style characters, built from jointed parts with swapped faces and hair, borrow from a different traditional technique.
+The multiplane camera is a shooting setup, not a drawing medium. Flat artwork is placed at different depths in front of a camera, and moving the camera produces parallax and depth. Cels (the transparent sheets that carried the drawings) are only background here. This project does not claim to reproduce the whole cel production process. The planned puppet-style characters (jointed parts, with faces and hair swapped as whole images) borrow from a different traditional technique. In phase 1 the walking character is still a sequence of 14 pre-drawn frames, and the jointed rig is not implemented yet.
 
 ## What you can do
 
@@ -26,6 +26,7 @@ Known limitations right now:
 
 - The interface is Chinese only. An English interface is planned.
 - The prototype's temple background plate is a trial asset that is not included in this repository yet, so a fresh clone does not build until the layered background is published.
+- Only the temple scene has its own artwork. The other two scenes are labelled "placeholder" in the app: "Inside the painting" shows a single finished still, and "Temple, after" reuses the temple plate, so the mural there still shows the earlier hairstyle.
 - Layered (separated) scene artwork and the in-world scenes are not done yet. The finished stills are in `assets/` and can be browsed in `character-gallery.html`.
 
 ## Tech

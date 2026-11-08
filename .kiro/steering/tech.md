@@ -22,7 +22,7 @@
 
 ## 部署
 
-- 开发期（仓库私有）用 Cloudflare Pages。
+- 开发期用 Cloudflare Pages。
 - 正式上线用 GitHub Pages，在仓库公开后用 GitHub Actions 从 `workbench/` 构建发布。原因是比赛要求在 GitHub 公开源码，网址和仓库放在一处。
 - 构建产物是 `workbench/dist/`，用相对路径，放在任意子路径下都能用。
 - 部署涉及账号和凭据，动手前先说清要做什么，等鹿鹿同意。
