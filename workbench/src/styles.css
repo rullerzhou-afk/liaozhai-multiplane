@@ -1,0 +1,566 @@
+:root {
+  --paper: #f1ead9;
+  --paper-2: #e7dec8;
+  --ink: #2b2620;
+  --ink-2: #6b6255;
+  --line: #c9bea5;
+  --accent: #b8432f;
+  --accent-soft: rgba(184, 67, 47, 0.12);
+  font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.app-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.app-head h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.kicker,
+.app-hint {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.app-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 16px;
+  align-items: start;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* 镜头画面 */
+.camera-view {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: #1b1712;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.camera-view canvas {
+  display: block;
+}
+
+.cv-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-size: 13px;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.cv-tag {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+}
+
+.cv-sub {
+  margin-left: 10px;
+  opacity: 0.85;
+}
+
+.cv-rec,
+.cv-play {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  font-weight: 600;
+}
+
+.cv-rec {
+  color: #ff5a4a;
+}
+
+.cv-frame {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cv-placeholder {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  padding: 1px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+.stage-row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+/* 老电影面板 */
+.film-panel {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fp-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fp-head h2 {
+  font-size: 13px;
+}
+
+.fp-switch {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.fp-reset {
+  font-size: 12px;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+}
+
+.fp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+}
+
+.fp-grid.off {
+  opacity: 0.45;
+}
+
+.fp-knob {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+}
+
+.fp-label b {
+  float: right;
+  font-weight: 500;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.fp-knob input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+/* 场景选择 */
+.scene-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.scene-tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.scene-tab.on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.ph-dot {
+  font-size: 11px;
+  font-weight: 400;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: 0 4px;
+  opacity: 0.8;
+}
+
+.scene-note,
+.scene-ph {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.scene-ph {
+  color: var(--accent);
+}
+
+/* 俯视机位图 */
+.plan-view {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.pv-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pv-title span {
+  font-weight: 400;
+  color: var(--ink-2);
+  margin-left: 8px;
+}
+
+.plan-view svg {
+  display: block;
+  width: 100%;
+  height: 230px;
+}
+
+.pv-grid line {
+  stroke: var(--line);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.pv-wall {
+  stroke: var(--ink);
+  stroke-width: 8;
+}
+
+.pv-label {
+  font-size: 26px;
+  fill: var(--ink-2);
+}
+
+.pv-label.center {
+  text-anchor: middle;
+}
+
+.pv-fov {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+}
+
+.pv-cam {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.pv-cam.on {
+  fill: #fff;
+  stroke: var(--accent);
+}
+
+.pv-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+.pv-num {
+  font-size: 30px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.pv-num.on {
+  fill: var(--accent);
+}
+
+.pv-path {
+  stroke: var(--ink-2);
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+}
+
+.pv-arrowhead {
+  fill: var(--ink-2);
+}
+
+.pv-actor {
+  fill: #8fb0a6;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.pv-pick {
+  cursor: pointer;
+}
+
+.pv-pick.locked {
+  cursor: default;
+}
+
+.pv-hit {
+  fill: transparent;
+}
+
+.pv-readout {
+  font-size: 12px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 机位面板 */
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.picker ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cam-card {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  text-align: left;
+  padding: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.cam-card.on {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: #fff8f0;
+}
+
+.cam-no {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.cam-card.on .cam-no {
+  color: var(--accent);
+}
+
+.cam-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cam-name {
+  font-weight: 600;
+}
+
+.cam-name em {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0 4px;
+  margin-left: 4px;
+}
+
+.cam-note {
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.rec-btn {
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* 时间线 */
+.timeline {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.tl-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.tl-total {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.tl-play {
+  margin-left: auto;
+  padding: 6px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 5px;
+  background: var(--paper);
+}
+
+.tl-empty {
+  margin: 4px 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.tl-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.tl-take {
+  flex: none;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+.tl-take.on {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.tl-idx {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-2);
+  width: 18px;
+  text-align: center;
+}
+
+.tl-name {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.tl-dur {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.tl-ops {
+  display: flex;
+  gap: 4px;
+}
+
+.tl-ops button {
+  width: 26px;
+  padding: 2px 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper-2);
+}
+
+@media (max-width: 860px) {
+  .app-main {
+    grid-template-columns: 1fr;
+  }
+}
