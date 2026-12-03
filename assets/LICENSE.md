@@ -6,6 +6,7 @@ The project-original art in `assets/` (characters, scenes, cover images and anim
 - **Attribution.** Credit "鹿鹿 ([@rullerzhou-afk](https://github.com/rullerzhou-afk)) — The Painted Wall (画壁)" and link to this repository: <https://github.com/rullerzhou-afk/liaozhai-multiplane>.
 - **Source code** is licensed separately under AGPL-3.0; see the root [LICENSE](../LICENSE).
 - **Not covered.** Third-party reference material used while designing the art is not part of this repository and remains the property of its rights holders.
+- **Music is not covered.** The songs `studio/theme-song.m4a` and `studio/film-song.mp3`, and the song audio in the per-shot clips `studio/clips-v*/shot-*.mp4`, are not licensed under CC BY-SA. All rights are reserved by the author. The pictures in those clips are covered by CC BY-SA 4.0 like the rest of the art.
 
 ## 中文
 
@@ -15,5 +16,6 @@ The project-original art in `assets/` (characters, scenes, cover images and anim
 - **署名方式。** 请署“鹿鹿 ([@rullerzhou-afk](https://github.com/rullerzhou-afk)) — The Painted Wall（画壁）”，并附本仓库链接：<https://github.com/rullerzhou-afk/liaozhai-multiplane>。
 - **源代码**另行采用 AGPL-3.0，见根目录 [LICENSE](../LICENSE)。
 - **不适用于**设计过程中参考过的第三方资料。那些资料不属于本仓库，权利归各原权利人。
+- **不适用于音乐。** 歌曲 `studio/theme-song.m4a`、`studio/film-song.mp3`，以及各镜片段 `studio/clips-v*/shot-*.mp4` 里的歌曲音轨，不采用 CC BY-SA，作者保留所有权利。这些片段的画面和其他美术一样采用 CC BY-SA 4.0。
 
 2026-11-07 起采用本协议。此前记录的 CC BY-NC-SA 4.0 已改为 CC BY-SA 4.0。
