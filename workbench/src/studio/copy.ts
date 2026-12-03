@@ -2,7 +2,8 @@
 // 单独放一个文件，不动 i18n.ts（那边的镜头对照表 Kiro 还在加）。
 import { useLang } from './i18n'
 
-export const AUTHOR = '鹿鹿'
+// 署名和版权一律用这个名字，中英文界面都一样（12/3 定）
+export const AUTHOR = 'JUNRU ZHOU'
 export const AUTHOR_URL = 'https://github.com/rullerzhou-afk'
 export const AUTHOR_HANDLE = 'rullerzhou-afk'
 
@@ -68,8 +69,8 @@ const COPY = {
     madeBy: 'Made by',
     rows: [
       ['Story', 'Adapted from “The Painted Wall” (画壁) in Strange Tales from a Chinese Studio (聊斋志异) by Pu Songling (1640–1715).'],
-      ['Art and animation', 'Generated with AI image and video tools, then directed, selected and edited by 鹿鹿, and split into plates for the camera stand. Not hand-painted.'],
-      ['Song', 'Generated with AI and re-edited by 鹿鹿.'],
+      ['Art and animation', 'Generated with AI image and video tools, then directed, selected and edited by JUNRU ZHOU, and split into plates for the camera stand. Not hand-painted.'],
+      ['Song', 'Generated with AI and re-edited by JUNRU ZHOU.'],
       ['License', 'Code AGPL-3.0 · Art CC BY-SA 4.0 · Song: all rights reserved'],
       ['Made for', 'Kiroween 2026 · Resurrection track'],
     ] as [string, string][],
@@ -135,8 +136,8 @@ const COPY = {
     madeBy: '作者',
     rows: [
       ['故事', '改编自蒲松龄（1640–1715）《聊斋志异·画壁》。'],
-      ['美术与动画', '由 AI 图像和视频工具生成，鹿鹿给出要求、挑选并修改，再拆成摄影台用的画片。不是手绘。'],
-      ['歌曲', '由 AI 生成，鹿鹿重新剪辑。'],
+      ['美术与动画', '由 AI 图像和视频工具生成，JUNRU ZHOU 给出要求、挑选并修改，再拆成摄影台用的画片。不是手绘。'],
+      ['歌曲', '由 AI 生成，JUNRU ZHOU 重新剪辑。'],
       ['许可', '代码 AGPL-3.0 · 美术 CC BY-SA 4.0 · 歌曲保留所有权利'],
       ['参赛', 'Kiroween 2026 · Resurrection 赛道'],
     ] as [string, string][],
