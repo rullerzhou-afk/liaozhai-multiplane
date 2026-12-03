@@ -1,0 +1,213 @@
+{
+ "shot": "s17-on-clouds",
+ "canvas": [
+  2560,
+  1440
+ ],
+ "layers": {
+  "sky": {
+   "file": "sky.webp",
+   "size": [
+    2560,
+    1440
+   ],
+   "box": [
+    0,
+    0,
+    2560,
+    1440
+   ],
+   "source_size": [
+    2560,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "9db98890311e04f966576a5a117d87a10d77b9a9f691ff0a5c54043ee500c282",
+   "canvas_box": [
+    0,
+    0,
+    2560,
+    1440
+   ],
+   "grade": [
+    [
+     0.94024,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.04734,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.22772,
+     0.0
+    ]
+   ]
+  },
+  "clouds-top": {
+   "file": "clouds-top.webp",
+   "size": [
+    2880,
+    690
+   ],
+   "box": [
+    0,
+    0,
+    2880,
+    690
+   ],
+   "source_size": [
+    2880,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "1d63901f8884fb7c5273d5f35ceb83107d474bf2676234175f644c31eb6acdd1",
+   "canvas_box": [
+    0,
+    0,
+    2880,
+    690
+   ],
+   "grade": [
+    [
+     1.46341,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.97183,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.97727,
+     0.0
+    ]
+   ]
+  },
+  "clouds-bottom": {
+   "file": "clouds-bottom.webp",
+   "size": [
+    2880,
+    759
+   ],
+   "box": [
+    0,
+    681,
+    2880,
+    1440
+   ],
+   "source_size": [
+    2880,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "f1543916c9fd83f4560fa50af9cb1351ec94ba23c295fcf23327026d7e926f7d",
+   "canvas_box": [
+    -320,
+    681,
+    2560,
+    1440
+   ],
+   "grade": [
+    [
+     1.19048,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.95683,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.96,
+     0.0
+    ]
+   ]
+  },
+  "man": {
+   "file": "man.webp",
+   "size": [
+    776,
+    771
+   ],
+   "box": [
+    467,
+    458,
+    1243,
+    1229
+   ],
+   "source_size": [
+    2560,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "91fdfded003be89bd0880e72eb4a9be6935553d02d5ee9c1db5da04922cc44c2",
+   "canvas_box": [
+    467,
+    458,
+    1243,
+    1229
+   ],
+   "grade": [
+    [
+     1.03076,
+     -0.51932,
+     0.35413,
+     0.06183
+    ],
+    [
+     0.09921,
+     0.5194,
+     0.17968,
+     0.08206
+    ],
+    [
+     -0.00262,
+     0.04484,
+     0.72166,
+     0.08018
+    ]
+   ]
+  },
+  "man-video": {
+   "dir": "man-video-edge-v1",
+   "frames": 52,
+   "fps": 12,
+   "box": [
+    459.2,
+    432.4,
+    1253.4,
+    1237.0
+   ],
+   "source": "local record",
+   "source_sha256": "7c7f5517e1964f258ad00eae6b3cb51749c6049772733d7129f5089f6e2c3b71",
+   "t0": 0.0,
+   "speed": 1.0,
+   "first_frame_color_diff": 18.67,
+   "drift_px": [
+    -14.6,
+    -7.0
+   ]
+  }
+ },
+ "drift_px_per_s": {
+  "clouds-top": -67,
+  "clouds-bottom": 67
+ }
+}

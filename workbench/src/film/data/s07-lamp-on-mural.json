@@ -1,0 +1,63 @@
+{
+ "shot": "s07-lamp-on-mural",
+ "layers": {
+  "mural": {
+   "file": "mural-band.webp",
+   "size": [
+    2560,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "8bfe9f6998a05eefa6963b89bdf23fd54cdd957146281018177e8404ead6df38"
+  },
+  "hand": {
+   "file": "hand-no-thumbnail-v1.webp",
+   "file_before_no_thumbnail": "hand.webp",
+   "size": [
+    772,
+    696
+   ],
+   "crop_in_source": [
+    0,
+    328,
+    772,
+    1024
+   ],
+   "source_size": [
+    1536,
+    1024
+   ],
+   "source": "local record",
+   "source_sha256": "0e1ff10a3091c3547a3d1e3d97815c06614db26e8a0793b9e87ecc6f288c4d01",
+   "flame_center": [
+    611.1,
+    80.6
+   ],
+   "flame_pixels": 5193
+  },
+  "pillar": {
+   "file": "pillar.webp",
+   "size": [
+    344,
+    2539
+   ],
+   "crop_in_source": [
+    548,
+    0,
+    892,
+    2539
+   ],
+   "source_size": [
+    1440,
+    2560
+   ],
+   "source": "local record",
+   "source_sha256": "d11b9f7cc457b89d3e90bc490f461dee4839cd460fc330f8aa11809b78caa917",
+   "column": {
+    "left": 53,
+    "right": 291
+   },
+   "bottom": 2534
+  }
+ }
+}

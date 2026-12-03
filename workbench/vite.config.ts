@@ -5,4 +5,5 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   base: './',
   plugins: [react()],
+  build: { rolldownOptions: { input: ['index.html', 'studio.html'] } },
 })

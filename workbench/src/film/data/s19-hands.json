@@ -1,0 +1,218 @@
+{
+ "shot": "s19-hands",
+ "canvas": [
+  2560,
+  1440
+ ],
+ "layers": {
+  "sky": {
+   "file": "sky.webp",
+   "size": [
+    2560,
+    1440
+   ],
+   "box": [
+    0,
+    0,
+    2560,
+    1440
+   ],
+   "source_size": [
+    2560,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "cf2cfa57eeec2c5a3da1e8d1243861a7403f1260d349c12de90136f51dc22fb5",
+   "canvas_box": [
+    0,
+    0,
+    2560,
+    1440
+   ],
+   "grade": [
+    [
+     0.98814,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.05389,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.15,
+     0.0
+    ]
+   ]
+  },
+  "her-arm": {
+   "file": "her-arm.webp",
+   "size": [
+    1935,
+    904
+   ],
+   "box": [
+    1225,
+    360,
+    3160,
+    1264
+   ],
+   "source_size": [
+    3160,
+    2040
+   ],
+   "source": "local record",
+   "source_sha256": "e23d693387b754a71d562ae5c1f9f74b6662173e651cc187b6222afbeeb76668",
+   "canvas_box": [
+    1225,
+    -240,
+    3160,
+    664
+   ],
+   "grade": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.99533,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.97895,
+     0.0
+    ]
+   ]
+  },
+  "his-arm": {
+   "file": "his-arm.webp",
+   "size": [
+    1897,
+    1421
+   ],
+   "box": [
+    0,
+    619,
+    1897,
+    2040
+   ],
+   "source_size": [
+    3160,
+    2040
+   ],
+   "source": "local record",
+   "source_sha256": "3b3d7f80a403afde52d0dff561dbaf5acede27165317b73fb83e3e037ba2d1ee",
+   "canvas_box": [
+    -600,
+    619,
+    1297,
+    2040
+   ],
+   "grade": [
+    [
+     0.996,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.00943,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  "clasped": {
+   "file": "clasped.webp",
+   "size": [
+    2560,
+    1440
+   ],
+   "box": [
+    0,
+    0,
+    2560,
+    1440
+   ],
+   "source_size": [
+    2560,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "e825dcbc146f5fc532d45b440703e85969dbefdc998306ffdd4b3b52a7d7597f",
+   "canvas_box": [
+    0,
+    0,
+    2560,
+    1440
+   ],
+   "grade": [
+    [
+     0.996,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.00943,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  "hands-video": {
+   "dir": "hands-video-sr-v2",
+   "dir_before_sr": "hands-video-edge-v1",
+   "frames": 20,
+   "fps": 12,
+   "box": [
+    0,
+    0,
+    2560,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "0403d24e82c2324a030fd534028a572b1254b30cefab108a8d6aff5d12522670",
+   "t0": 0.5,
+   "speed": 1.6,
+   "first_frame_color_diff": 87.15,
+   "drift_px": [
+    -137.3,
+    -80.0
+   ]
+  }
+ },
+ "her_arm_dir": [
+  0.898,
+  -0.44
+ ],
+ "his_arm_dir": [
+  -0.865,
+  0.502
+ ]
+}

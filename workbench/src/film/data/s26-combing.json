@@ -1,0 +1,135 @@
+{
+ "shot": "s26-combing",
+ "canvas": [
+  2560,
+  1440
+ ],
+ "layers": {
+  "plate": {
+   "file": "plate.webp",
+   "box": [
+    0,
+    0,
+    2560,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "55093ceeccc789fe801da0345bd77ab45fe75ad550279dd567319179c57f1545"
+  },
+  "comb-b": {
+   "file": "comb-b.webp",
+   "box": [
+    702,
+    503,
+    1499,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "437dd67e464dd336cb6d82b41654d2d13474ee682d873f1197546399e62d5341",
+   "color_fix": [
+    [
+     0.96753,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.06452,
+     0.0
+    ]
+   ],
+   "outside_drift": 4.47
+  },
+  "comb-c": {
+   "file": "comb-c.webp",
+   "box": [
+    701,
+    475,
+    1499,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "0e11248552198e86ac07fc9dbdefc4d6663736088cc2d9a546073475705d77f8",
+   "color_fix": [
+    [
+     0.94904,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.99083,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.05263,
+     0.0
+    ]
+   ],
+   "outside_drift": 6.27
+  },
+  "people-video": {
+   "dir": "people-video",
+   "frames": 14,
+   "fps": 12,
+   "box": [
+    280,
+    116,
+    2152,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "595733429675751e218b64d2b0c6b610f7d38a058bd3e9fd75243d9059c6c463",
+   "t0": 0.3,
+   "speed": 1.4,
+   "first_frame_color_diff": 29.43,
+   "drift_px": [
+    2.5,
+    -1.0
+   ]
+  },
+  "bg": {
+   "file": "bg.webp",
+   "box": [
+    0,
+    0,
+    2560,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "b94562b820cec6437d04dc34d989da34d24abb004472bb318b0772934dd2e480"
+  }
+ },
+ "grade": [
+  [
+   0.98755,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.09091,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.11538,
+   0.0
+  ]
+ ]
+}

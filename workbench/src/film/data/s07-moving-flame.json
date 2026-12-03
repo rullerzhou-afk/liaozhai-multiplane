@@ -1,0 +1,13 @@
+{
+  "hand": "hand-wick-no-thumbnail-v1.webp",
+  "hand_before_no_thumbnail": "hand-wick-v1.webp",
+  "dir": "flame-v1",
+  "box": [
+    530,
+    -22,
+    685,
+    100
+  ],
+  "frames": 77,
+  "fps": 12
+}

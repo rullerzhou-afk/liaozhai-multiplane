@@ -1,0 +1,312 @@
+{
+ "shot": "s02-temple-walk",
+ "canvas": [
+  2560,
+  1440
+ ],
+ "frames": 137,
+ "layers": {
+  "sky": {
+   "file": "sky-grade-v2.webp",
+   "file_before_grade_v1": "sky.webp",
+   "grade_record": "local record",
+   "grade_v1_note": "sky-grade-v1.webp 对的是样片 v6，留作备选；v2 对的是我们自己的第 1 镜，剪接点前后的天一样",
+   "size": [
+    2560,
+    1440
+   ],
+   "box": [
+    0,
+    0,
+    2560,
+    1440
+   ],
+   "source_size": [
+    2560,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "e729e0b061019efc9081ef15f290f264e386c96a02b5d1a9a6245c85cfe68121",
+   "grade": [
+    [
+     0.98413,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.97297,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "canvas_box": [
+    0,
+    -354,
+    2560,
+    1086
+   ]
+  },
+  "mountain": {
+   "file": "mountain.webp",
+   "size": [
+    2560,
+    1408
+   ],
+   "box": [
+    0,
+    32,
+    2560,
+    1440
+   ],
+   "source_size": [
+    2560,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "febeb2ca544b26a4b5d0ba17002d85d9d1a6ca3393ccfdc0e7932b5e596b5f30",
+   "grade": [
+    [
+     0.97826,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.93333,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.92105,
+     0.0
+    ]
+   ],
+   "canvas_box": [
+    0,
+    19,
+    2560,
+    1427
+   ]
+  },
+  "bank": {
+   "file": "bank.webp",
+   "size": [
+    2560,
+    534
+   ],
+   "box": [
+    0,
+    906,
+    2560,
+    1440
+   ],
+   "source_size": [
+    2560,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "053e04363e83a24f5a7039a8aa135280edec07876a2adb671768889082a4ebfa",
+   "grade": [
+    [
+     1.00935,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.08065,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.17143,
+     0.0
+    ]
+   ],
+   "canvas_box": [
+    0,
+    941,
+    2560,
+    1475
+   ]
+  },
+  "pine": {
+   "file": "pine.webp",
+   "size": [
+    1919,
+    974
+   ],
+   "box": [
+    0,
+    0,
+    1919,
+    974
+   ],
+   "source_size": [
+    2560,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "cd9b76805bd3a6dbd3e47af58113a0958d556ad55496ca2ed4910f9a39594b9d",
+   "grade": [
+    [
+     1.2,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.2,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.2,
+     0.0
+    ]
+   ],
+   "canvas_box": [
+    0,
+    -1464,
+    1919,
+    -490
+   ]
+  },
+  "mist-a": {
+   "file": "mist-a.webp",
+   "size": [
+    2867,
+    1613
+   ],
+   "box": [
+    0,
+    0,
+    2867,
+    1613
+   ],
+   "source_size": [
+    2867,
+    1613
+   ],
+   "source": "local record",
+   "source_sha256": "aa7bb25e455235e4f7fb246c161db0fc0793444143fdddc47adb7a398c867be1",
+   "v": 4.5,
+   "drift": 1.0,
+   "flip": false,
+   "alpha": 0.8,
+   "dy": 0,
+   "x0": -290,
+   "breath": [
+    3.2,
+    0.0
+   ],
+   "canvas_box": [
+    -290,
+    -86,
+    2577,
+    1527
+   ]
+  },
+  "mist-b": {
+   "file": "mist-b.webp",
+   "size": [
+    2867,
+    1613
+   ],
+   "box": [
+    0,
+    0,
+    2867,
+    1613
+   ],
+   "source_size": [
+    2867,
+    1613
+   ],
+   "source": "local record",
+   "source_sha256": "aa7bb25e455235e4f7fb246c161db0fc0793444143fdddc47adb7a398c867be1",
+   "v": 4.9,
+   "drift": -0.8,
+   "flip": true,
+   "alpha": 0.7,
+   "dy": -250,
+   "x0": -100,
+   "breath": [
+    4.1,
+    0.5
+   ],
+   "canvas_box": [
+    -100,
+    -336,
+    2767,
+    1277
+   ]
+  },
+  "man-video": {
+   "dir": "man-video-edge-v1",
+   "frames": 69,
+   "fps": 12,
+   "box": [
+    1125.8,
+    435.5,
+    1483.3,
+    1181.0
+   ],
+   "source": "local record",
+   "source_sha256": "e5b48c29ea083d0246d1da378bc6917108e6a899540ebe69e2af4648c7f62f31",
+   "t0": 0.0,
+   "speed": 0.7,
+   "first_frame_color_diff": 11.61,
+   "drift_px": [
+    2.0,
+    12.0
+   ]
+  }
+ },
+ "man_scale_end": 0.94,
+ "speed_px_per_frame": {
+  "sky": 2.6,
+  "mountain": 4.2,
+  "bank": 8.4,
+  "man": 7.6,
+  "pine": 8.8
+ },
+ "grade": [
+  [
+   0.89362,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.93452,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.87209,
+   0.0
+  ]
+ ],
+ "grade_from": "local record"
+}

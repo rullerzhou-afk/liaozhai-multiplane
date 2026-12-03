@@ -1,0 +1,180 @@
+{
+ "shot": "s22-cloud-windows",
+ "canvas": [
+  2560,
+  1440
+ ],
+ "sources": {
+  "cloud": "local record",
+  "crop_boxes": "local record",
+  "first_frames": "local record"
+ },
+ "layers": [
+  {
+   "id": "cloud",
+   "name": "云层（带四个云洞）",
+   "kind": "cloud",
+   "file": "cloud.webp",
+   "box": [
+    0,
+    0,
+    2560,
+    1440
+   ]
+  },
+  {
+   "id": "window-w1-morning",
+   "name": "清晨·背景",
+   "kind": "plate",
+   "file": "window-w1-morning.webp",
+   "box": [
+    2.67,
+    2.67,
+    1405.33,
+    509.33
+   ],
+   "window": "w1-morning"
+  },
+  {
+   "id": "crane-w1-morning",
+   "name": "清晨·仙鹤",
+   "kind": "sequence",
+   "dir": "crane-w1-morning-v4",
+   "frames": 60,
+   "fps": 12,
+   "start": 2.2,
+   "box": [
+    1115.33,
+    88.0,
+    1335.33,
+    294.0
+   ],
+   "window": "w1-morning",
+   "source": "local record"
+  },
+  {
+   "id": "fig-w1-morning",
+   "name": "清晨·递莲花",
+   "kind": "sequence",
+   "dir": "fig-w1-morning-v4",
+   "frames": 60,
+   "fps": 12,
+   "start": 2.2,
+   "box": [
+    282.67,
+    104.67,
+    970.67,
+    474.0
+   ],
+   "window": "w1-morning",
+   "source": "local record"
+  },
+  {
+   "id": "window-w2-day",
+   "name": "白天·背景",
+   "kind": "plate",
+   "file": "window-w2-day.webp",
+   "box": [
+    2.67,
+    410.67,
+    1149.33,
+    981.33
+   ],
+   "window": "w2-day"
+  },
+  {
+   "id": "crane-w2-day",
+   "name": "白天·仙鹤",
+   "kind": "sequence",
+   "dir": "crane-w2-day-v4",
+   "frames": 60,
+   "fps": 12,
+   "start": 2.2,
+   "box": [
+    280.0,
+    621.33,
+    499.33,
+    802.0
+   ],
+   "window": "w2-day",
+   "source": "local record"
+  },
+  {
+   "id": "fig-w2-day",
+   "name": "白天·喂仙鹤",
+   "kind": "sequence",
+   "dir": "fig-w2-day-v4",
+   "frames": 60,
+   "fps": 12,
+   "start": 2.2,
+   "box": [
+    206.0,
+    614.0,
+    641.33,
+    903.33
+   ],
+   "window": "w2-day",
+   "source": "local record"
+  },
+  {
+   "id": "window-w3-dusk",
+   "name": "黄昏·背景",
+   "kind": "plate",
+   "file": "window-w3-dusk.webp",
+   "box": [
+    2.67,
+    898.67,
+    1261.33,
+    1437.33
+   ],
+   "window": "w3-dusk"
+  },
+  {
+   "id": "fig-w3-dusk",
+   "name": "黄昏·画像",
+   "kind": "sequence",
+   "dir": "fig-w3-dusk-v4",
+   "frames": 60,
+   "fps": 12,
+   "start": 2.0,
+   "box": [
+    374.0,
+    1054.67,
+    1028.67,
+    1354.0
+   ],
+   "window": "w3-dusk",
+   "source": "local record"
+  },
+  {
+   "id": "window-w4-night",
+   "name": "夜·背景",
+   "kind": "plate",
+   "file": "window-w4-night.webp",
+   "box": [
+    1202.67,
+    2.67,
+    2557.33,
+    1437.33
+   ],
+   "window": "w4-night"
+  },
+  {
+   "id": "fig-w4-night",
+   "name": "夜·相依",
+   "kind": "sequence",
+   "dir": "fig-w4-night-v4",
+   "frames": 60,
+   "fps": 12,
+   "start": 0.0,
+   "box": [
+    1611.33,
+    954.67,
+    2161.33,
+    1340.0
+   ],
+   "window": "w4-night",
+   "source": "local record"
+  }
+ ]
+}

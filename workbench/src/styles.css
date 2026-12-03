@@ -564,3 +564,137 @@ h2 {
     grid-template-columns: 1fr;
   }
 }
+/* 顶部切换 */
+.app-tabs {
+  display: flex;
+  gap: 4px;
+}
+.app-tab {
+  color: var(--ink);
+  text-decoration: none;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  font-size: 14px;
+  font-weight: 600;
+}
+.app-tab.on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+/* 成片拆解 */
+.film {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 16px;
+  align-items: start;
+}
+.film-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.film-shot,
+.film-breakdown {
+  position: relative;
+  width: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #111;
+}
+.film-shot {
+  aspect-ratio: 16 / 9;
+}
+.film-breakdown {
+  aspect-ratio: 2 / 1;
+}
+.film-shot canvas,
+.film-breakdown canvas {
+  display: block;
+}
+.film-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.film-side section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.film-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.film-pick {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 7px 10px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  font-size: 13px;
+}
+.film-pick span {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.film-pick.on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+.film-pick.on span {
+  color: var(--paper-2);
+}
+.film-transport input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.ft-row {
+  display: flex;
+  gap: 6px;
+}
+.ft-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  font-size: 13px;
+}
+.ft-read {
+  font-size: 12px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.film-layers {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.film-layers td {
+  padding: 3px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.film-layers td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+.film-render {
+  position: fixed;
+  inset: 0;
+  background: #000;
+}

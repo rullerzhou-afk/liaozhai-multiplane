@@ -1,0 +1,113 @@
+{
+ "shot": "s30-boots",
+ "canvas": [
+  2560,
+  1440
+ ],
+ "frames": 31,
+ "speed_px_per_frame": {
+  "terrace": 29.4
+ },
+ "layers": {
+  "plate": {
+   "file": "plate.webp",
+   "size": [
+    3484,
+    1642
+   ],
+   "box": [
+    0,
+    0,
+    3484,
+    1642
+   ],
+   "source_size": [
+    3484,
+    1642
+   ],
+   "source": "local record",
+   "source_sha256": "df88c25e81843da59a26cf14d9ccbd38a40b5264ffd9124f92e650f15b3078b8",
+   "grade": [
+    [
+     0.79689,
+     0.1038,
+     0.01965,
+     0.0
+    ],
+    [
+     0.05542,
+     0.81113,
+     0.01965,
+     0.0
+    ],
+    [
+     0.05542,
+     0.1038,
+     0.70913,
+     0.0
+    ]
+   ],
+   "scale": 1.14,
+   "canvas_box": [
+    -904,
+    -101,
+    2580,
+    1541
+   ]
+  },
+  "man-video": {
+   "dir": "man-video-sr-v2",
+   "dir_before_sr": "man-video-edge-v1",
+   "frames": 31,
+   "fps": 24,
+   "box": [
+    900.0,
+    0.0,
+    2560.0,
+    1108.0
+   ],
+   "source": "local record",
+   "source_sha256": "695c82fc2cd95e16f102cdfaa3a506e8f63fc689b067a61da0bb87516fe42244",
+   "t0": 0.0,
+   "speed": 0.7,
+   "first_frame_color_diff": 17.09,
+   "drift_px": [
+    21.6,
+    0.0
+   ],
+   "dedup": {
+    "native_frames": 97,
+    "unique": 74
+   }
+  }
+ },
+ "desaturate": {
+  "sat": {
+   "plate": 0.8,
+   "man": 0.72
+  },
+  "dim": 0.95
+ },
+ "grade": [
+  [
+   0.38288,
+   0.32398,
+   -0.12032,
+   0.05271
+  ],
+  [
+   -0.01109,
+   0.62793,
+   -0.08585,
+   0.06454
+  ],
+  [
+   -0.00414,
+   0.162,
+   0.31055,
+   0.07232
+  ]
+ ],
+ "grade_pixels": 755255,
+ "grade_from": "local record"
+}

@@ -8,7 +8,7 @@ import type { Layer, SceneDef } from './types'
 const templeWall: Layer = {
   id: 'temple-wall',
   name: '寺庙背景空板',
-  url: asset('scenes/temple-interior-bgplate-no-scholar-v1-draft.png'),
+  url: asset('scenes/temple-interior-original-hands-v2.webp'),
   width: 800,
   height: 600,
   x: 0,

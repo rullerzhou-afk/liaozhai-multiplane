@@ -1,0 +1,80 @@
+{
+ "shot": "s29-eyes-open",
+ "canvas": [
+  2560,
+  1440
+ ],
+ "layers": {
+  "brows": {
+   "file": "brows.webp",
+   "box": [
+    0,
+    378,
+    2560,
+    608
+   ],
+   "source": "local record",
+   "source_sha256": "e10e3e7431357a59ae9b0862049ee5c9db8fdac5696612150ee77ffb29fba1ba"
+  },
+  "ornament": {
+   "file": "ornament.webp",
+   "box": [
+    1189,
+    -60,
+    1375,
+    505
+   ],
+   "source": "local record",
+   "source_sha256": "e10e3e7431357a59ae9b0862049ee5c9db8fdac5696612150ee77ffb29fba1ba"
+  },
+  "face": {
+   "file": "face.webp",
+   "box": [
+    0,
+    0,
+    2560,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "e10e3e7431357a59ae9b0862049ee5c9db8fdac5696612150ee77ffb29fba1ba"
+  },
+  "eyes-shut": {
+   "file": "eyes-shut.webp",
+   "box": [
+    0,
+    694,
+    2560,
+    1134
+   ],
+   "source": "local record",
+   "source_sha256": "7b5d7bd6377d0de5e5d08ff34d31f05b11f4fcf9a59e7232bc2b4244d69b4860",
+   "outside_drift": 2.43
+  }
+ },
+ "eyes_components": [
+  3459,
+  3374,
+  8,
+  6
+ ],
+ "grade": [
+  [
+   0.3465,
+   0.48967,
+   -0.15898,
+   0.09917
+  ],
+  [
+   -0.23345,
+   1.05599,
+   -0.14235,
+   0.07395
+  ],
+  [
+   -0.04304,
+   0.09614,
+   0.57052,
+   0.06917
+  ]
+ ]
+}

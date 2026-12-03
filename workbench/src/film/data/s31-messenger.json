@@ -1,0 +1,101 @@
+{
+ "shot": "s31-messenger",
+ "canvas": [
+  2560,
+  1440
+ ],
+ "frames": 56,
+ "layers": {
+  "man-video": {
+   "dir": "man-video-sr-v2",
+   "dir_before_sr": "man-video-edge-v2",
+   "frames": 28,
+   "fps": 12,
+   "box": [
+    744.0,
+    0.0,
+    2560.0,
+    1440.0
+   ],
+   "source": "local record",
+   "source_sha256": "bc0b27cedaaa15d2cc9e6ee4e1d5767589582d42c37bf424198dc2fba2d9583e",
+   "t0": 0.0,
+   "speed": 1.6,
+   "first_frame_color_diff": 14.52,
+   "drift_px": [
+    -69.1,
+    0.0
+   ]
+  },
+  "plate": {
+   "file": "plate.webp",
+   "size": [
+    2560,
+    1440
+   ],
+   "box": [
+    0,
+    0,
+    2560,
+    1440
+   ],
+   "source_size": [
+    2560,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "6b9ce8b56f9275eb920006182599e836427bd866168c637e95c7b705cb8dd641",
+   "grade": [
+    [
+     0.85,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.89189,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.89474,
+     0.0
+    ]
+   ],
+   "canvas_box": [
+    0,
+    0,
+    2560,
+    1440
+   ]
+  }
+ },
+ "plate_push": {
+  "scale_end": 1.05,
+  "dy_end": -60
+ },
+ "grade": [
+  [
+   0.70906,
+   0.05976,
+   0.11836,
+   -0.00882
+  ],
+  [
+   0.17453,
+   0.48899,
+   0.21523,
+   -0.01222
+  ],
+  [
+   0.16465,
+   -0.21101,
+   0.8919,
+   -0.02867
+  ]
+ ],
+ "grade_from": "local record"
+}

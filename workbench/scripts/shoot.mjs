@@ -23,6 +23,10 @@ const chrome = spawn(
     '--use-angle=swiftshader',
     '--enable-unsafe-swiftshader',
     '--hide-scrollbars',
+    // 新版 Chrome 无头模式下，首次运行页和扩展的后台页会让调试命令卡住
+    '--no-first-run',
+    '--no-default-browser-check',
+    '--disable-extensions',
     '--window-size=1280,1000',
     'about:blank',
   ],

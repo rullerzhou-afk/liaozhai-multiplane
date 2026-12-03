@@ -1,0 +1,131 @@
+{
+ "shot": "s03-doors",
+ "canvas": [
+  2560,
+  1440
+ ],
+ "layers": {
+  "leaf-left": {
+   "file": "leaf-left.webp",
+   "lit": "leaf-left-lit.webp",
+   "box": [
+    1029,
+    150,
+    1290,
+    1061
+   ],
+   "hinge": "left"
+  },
+  "leaf-right": {
+   "file": "leaf-right.webp",
+   "lit": "leaf-right-lit.webp",
+   "box": [
+    1290,
+    150,
+    1543,
+    1061
+   ],
+   "hinge": "right"
+  },
+  "leaf-edge": {
+   "file": "leaf-edge.webp",
+   "size": [
+    20,
+    911
+   ]
+  },
+  "wall": {
+   "file": "wall.webp",
+   "box": [
+    0,
+    0,
+    2560,
+    1440
+   ],
+   "hole": [
+    1029,
+    150,
+    1543,
+    1046
+   ]
+  },
+  "sky": {
+   "file": "sky.webp",
+   "box": [
+    880,
+    100,
+    1680,
+    1100
+   ],
+   "placed_as": {
+    "height": 1410,
+    "top": -130
+   },
+   "source": "local record",
+   "source_sha256": "209c68426c29b65870cd41804688ceedbb62e4a4b693bb003ce58590556f472d"
+  },
+  "man": {
+   "file": "man.webp",
+   "size": [
+    500,
+    1471
+   ],
+   "box": [
+    260,
+    39,
+    760,
+    1510
+   ],
+   "source_size": [
+    1024,
+    1536
+   ],
+   "source": "local record",
+   "source_sha256": "71c8bac9f32cad1d6509f31af3cec6bacefad749018487da224f6aa33102c7bb",
+   "hem_row": 1460,
+   "canvas_box": [
+    1192.0,
+    544.2,
+    1372.0,
+    1074.0
+   ]
+  },
+  "strips": {
+   "dir": "strips",
+   "frames": 13,
+   "fps": 12,
+   "start": 1.0,
+   "box": [
+    548,
+    1140,
+    1960,
+    1440
+   ]
+  }
+ },
+ "grade": {
+  "matrix_rows_rgb1": [
+   [
+    0.1366,
+    2.23393,
+    -1.27402,
+    0.00303
+   ],
+   [
+    -0.06101,
+    1.20047,
+    -0.1834,
+    -0.02936
+   ],
+   [
+    0.06912,
+    0.14895,
+    0.85536,
+    -0.05104
+   ]
+  ],
+  "fitted_on": "ref t=0.05 s (v6 7.758 s)",
+  "source": "local record",
+  "source_sha256": "b76ed54026864823e84892251ba23f3a9eeb6267069226bbc21851ee62d85c2e"
+ }
+}

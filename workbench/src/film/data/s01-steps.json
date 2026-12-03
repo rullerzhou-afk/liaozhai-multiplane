@@ -1,0 +1,347 @@
+{
+ "shot": "s01-steps",
+ "canvas": [
+  2560,
+  1440
+ ],
+ "layers": {
+  "far": {
+   "file": "far.webp",
+   "size": [
+    2739,
+    1541
+   ],
+   "box": [
+    0,
+    0,
+    2739,
+    1541
+   ],
+   "source_size": [
+    2739,
+    1541
+   ],
+   "source": "local record",
+   "source_sha256": "bb4fee7f08f36df56ed814d5dccce908caaa9f512db8562fb8911397d08fc60a",
+   "grade": [
+    [
+     0.99254,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.02439,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.1087,
+     0.0
+    ]
+   ],
+   "scale": 1.07,
+   "canvas_box": [
+    0,
+    -56,
+    2739,
+    1485
+   ]
+  },
+  "ground": {
+   "file": "ground.webp",
+   "size": [
+    5120,
+    658
+   ],
+   "box": [
+    0,
+    782,
+    5120,
+    1440
+   ],
+   "source_size": [
+    5120,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "bb4fee7f08f36df56ed814d5dccce908caaa9f512db8562fb8911397d08fc60a",
+   "grade": [
+    [
+     0.99254,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.02439,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.1087,
+     0.0
+    ]
+   ],
+   "line_y": [
+    788,
+    800
+   ]
+  },
+  "flowers": {
+   "file": "flowers.webp",
+   "size": [
+    4466,
+    751
+   ],
+   "box": [
+    315,
+    689,
+    4781,
+    1440
+   ],
+   "source_size": [
+    5120,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "9c5f00fa356c9425f44b5f3b08adf6f982a6848cc1b3f1995a7cd25fa3810923",
+   "grade": [
+    [
+     1.03084,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.93158,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.77083,
+     0.0
+    ]
+   ]
+  },
+  "grass": {
+   "file": "grass.webp",
+   "size": [
+    4981,
+    645
+   ],
+   "box": [
+    36,
+    795,
+    5017,
+    1440
+   ],
+   "source_size": [
+    5040,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "082a86541e0f15e96d45a2c9d87ceccd4ef67379e6d3b5644b5224fa548db5b4",
+   "grade": [
+    [
+     0.72222,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.72727,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.7907,
+     0.0
+    ]
+   ]
+  },
+  "grass-back": {
+   "file": "grass-back.webp",
+   "size": [
+    7461,
+    645
+   ],
+   "box": [
+    36,
+    795,
+    7497,
+    1440
+   ],
+   "source_size": [
+    7520,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "082a86541e0f15e96d45a2c9d87ceccd4ef67379e6d3b5644b5224fa548db5b4",
+   "grade": [
+    [
+     0.61389,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.61818,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.67209,
+     0.0
+    ]
+   ]
+  },
+  "trunk": {
+   "file": "trunk.webp",
+   "size": [
+    937,
+    1440
+   ],
+   "box": [
+    814,
+    0,
+    1751,
+    1440
+   ],
+   "source_size": [
+    2560,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "31b386eb824d5a096ea9bf5e00477b49ca65e3b39aa678237234e8f7e2ce28e2",
+   "grade": [
+    [
+     0.52632,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.6,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.73077,
+     0.0
+    ]
+   ],
+   "dx": -1082
+  },
+  "trunk-b": {
+   "file": "trunk-b.webp",
+   "size": [
+    937,
+    1440
+   ],
+   "box": [
+    809,
+    0,
+    1746,
+    1440
+   ],
+   "source_size": [
+    2560,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "31b386eb824d5a096ea9bf5e00477b49ca65e3b39aa678237234e8f7e2ce28e2",
+   "grade": [
+    [
+     0.52632,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.6,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.73077,
+     0.0
+    ]
+   ],
+   "dx": 3547
+  },
+  "feet-video": {
+   "dir": "feet-video-sr-v2",
+   "dir_before_sr": "feet-video-edge-v1",
+   "frames": 48,
+   "fps": 24,
+   "box": [
+    120.0,
+    0.0,
+    1568.0,
+    1104.0
+   ],
+   "source": "local record",
+   "source_sha256": "078a3b42d050ba31c05021ad977085838374b566eeca4af42b976a39efa9d298",
+   "t0": 0.0,
+   "speed": 1.0,
+   "first_frame_color_diff": 10.64,
+   "drift_px": [
+    14.7,
+    0.0
+   ],
+   "dedup": {
+    "native_frames": 97,
+    "unique": 63
+   }
+  }
+ },
+ "speed_px_per_frame": {
+  "far": 3.2,
+  "ground": 44.0,
+  "flowers": 46.0,
+  "grass": 48.4,
+  "trunk": 52.0
+ },
+ "grade": [
+  [
+   0.86,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.88462,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.86264,
+   0.0
+  ]
+ ]
+}

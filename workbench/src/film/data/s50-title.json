@@ -1,0 +1,54 @@
+{
+ "shot": "s50-title",
+ "canvas": [
+  2560,
+  1440
+ ],
+ "layers": {
+  "title": {
+   "file": "title.webp",
+   "size": [
+    928,
+    184
+   ],
+   "font": "SourceHanSerifSC-Medium.otf",
+   "font_size": 198,
+   "box": [
+    816.0,
+    542.0,
+    1744.0,
+    726.0
+   ]
+  },
+  "subtitle": {
+   "file": "subtitle.webp",
+   "size": [
+    992,
+    50
+   ],
+   "font": "SourceHanSerifSC-Regular.otf",
+   "font_size": 60,
+   "box": [
+    782.0,
+    806.0,
+    1774.0,
+    856.0
+   ]
+  },
+  "note": {
+   "file": "note.webp",
+   "size": [
+    1250,
+    38
+   ],
+   "font": "SourceHanSerifSC-Regular.otf",
+   "font_size": 37,
+   "box": [
+    652.0,
+    1082.0,
+    1902.0,
+    1120.0
+   ]
+  }
+ }
+}

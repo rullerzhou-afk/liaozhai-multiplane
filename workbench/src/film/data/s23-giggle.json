@@ -1,0 +1,288 @@
+{
+ "shot": "s23-giggle",
+ "canvas": [
+  2560,
+  1440
+ ],
+ "layers": {
+  "plate": {
+   "file": "plate.webp",
+   "size": [
+    2560,
+    1440
+   ],
+   "box": [
+    0,
+    0,
+    2560,
+    1440
+   ],
+   "source_size": [
+    2560,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "e5479119239dd3fad8ae7370fec1b74e2c8f1960cb5b7a39c354741b92b20853",
+   "canvas_box": [
+    0,
+    0,
+    2560,
+    1440
+   ],
+   "grade": [
+    [
+     1.00562,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.98561,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.96774,
+     0.0
+    ]
+   ]
+  },
+  "couple": {
+   "file": "couple.webp",
+   "size": [
+    360,
+    489
+   ],
+   "box": [
+    1820,
+    385,
+    2180,
+    874
+   ],
+   "source_size": [
+    2560,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "777650e15fdb5889c0c32debbad0e7c7dfc8d6a3aef315b94312b3e0dcaa9b56",
+   "canvas_box": [
+    1820,
+    385,
+    2180,
+    874
+   ],
+   "grade": [
+    [
+     0.85926,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.98655,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0122,
+     0.0
+    ]
+   ]
+  },
+  "curtain": {
+   "file": "curtain.webp",
+   "size": [
+    2323,
+    1440
+   ],
+   "box": [
+    0,
+    0,
+    2323,
+    1440
+   ],
+   "source_size": [
+    2560,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "5e86fd29bee9d86d6b255ba299fbae0bcc97680eba7a656151b72b186c61a0eb",
+   "canvas_box": [
+    0,
+    0,
+    2323,
+    1440
+   ],
+   "grade": [
+    [
+     0.6,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.84804,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.87363,
+     0.0
+    ]
+   ]
+  },
+  "maidens": {
+   "file": "maidens.webp",
+   "size": [
+    1027,
+    1063
+   ],
+   "box": [
+    307,
+    377,
+    1334,
+    1440
+   ],
+   "source_size": [
+    2560,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "7fde59336fea442c6cd459a76d8a7af6c28914d6e6d428c79aed51b2b3a4d079",
+   "canvas_box": [
+    307,
+    377,
+    1334,
+    1440
+   ],
+   "grade": [
+    [
+     1.02759,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.10127,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.27068,
+     0.0
+    ]
+   ]
+  },
+  "maidens-b": {
+   "file": "maidens-b.webp",
+   "canvas_box": [
+    283,
+    367,
+    1344,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "f211e74bb823fc6c16d73affd0cbe0b526cbd2ebff5ec4226ffe9838cdd818e6",
+   "color_fix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.00935,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.01923,
+     0.0
+    ]
+   ]
+  },
+  "maidens-video": {
+   "dir": "maidens-video",
+   "frames": 30,
+   "fps": 12,
+   "box": [
+    284,
+    360,
+    1344,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "b85eb1ba3acbbcb33d757c6fda36b80d725b5125bae0c0b59bb6fdb8160cb3eb",
+   "t0": 0.0,
+   "speed": 1.0,
+   "first_frame_color_diff": 24.53,
+   "drift_px": [
+    -0.1,
+    0.0
+   ]
+  },
+  "curtain-video": {
+   "dir": "curtain-video",
+   "frames": 30,
+   "fps": 12,
+   "box": [
+    0,
+    0,
+    2352,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "fad54fa4c4af1a024a9042dae11487edd1b03e3b080ad2c6dbab569a0fb6e757",
+   "t0": 0.35,
+   "speed": "pingpong",
+   "first_frame_color_diff": 19.1,
+   "drift_px": [
+    0.0,
+    0.0
+   ]
+  },
+  "group-video": {
+   "dir": "group-video",
+   "frames": 30,
+   "fps": 12,
+   "box": [
+    0,
+    0,
+    2352,
+    1440
+   ],
+   "source": "local record",
+   "source_sha256": "b8fa3cc08d20a891f11bf5213ec9db943a66f33d272d1f79b5467a064568ee4c",
+   "t0": 0.0,
+   "speed": 1.0,
+   "first_frame_color_diff": 19.78,
+   "drift_px": [
+    1.9,
+    0.0
+   ]
+  }
+ },
+ "couple": {
+  "foot": [
+   2000,
+   869
+  ],
+  "height": 480,
+  "scale": 0.3416
+ }
+}
