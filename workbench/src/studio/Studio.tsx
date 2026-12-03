@@ -86,6 +86,7 @@ export function Studio() {
     : null
   // 进下一镜前把画片解码好，原片占位也先停到入点。
   const playing = useStudio((s) => s.playing)
+  const buffering = useStudio((s) => s.buffering)
   useEffect(() => {
     if (phase !== 'ready' && (phase !== 'studio' || !playing)) return
     const next = SLOTS[SLOTS.indexOf(now.slot) + 1]
@@ -158,6 +159,8 @@ export function Studio() {
           />
           {/* 歌词题签：叠在画面最上面（鹿鹿 12/2） */}
           <LyricOverlay />
+          {/* 播放到还没读完的一镜：停下来等，告诉观众在读（12/3） */}
+          {buffering && <div className="st-buffering" role="status">{tr.t('loading')}…</div>}
         </div>
         <div className="st-cap">{shot ? tr.t('capShot') : tr.t('capHold')}</div>
         {phase === 'studio' && cued && !cinema && !revealFull && (

@@ -2,28 +2,30 @@
 import { useEffect, useState } from 'react'
 import { LangSwitch, useT } from './i18n-ui'
 import { Credits } from './Credits'
-import { CLOUD_LEFT_URL, CLOUD_RIGHT_URL, COVER_URL, FILM_SONG_URL, THEME_SONG_URL, filmSong, preloadUrls, startOpening, themeSong, useStudio } from './store'
+import { CLOUD_LEFT_URL, CLOUD_RIGHT_URL, COVER_URL, FILM_SONG_URL, THEME_SONG_URL, fetchOnce, filmSong, openingUrls, startBackgroundLoading, startOpening, themeSong, useStudio } from './store'
 
-/** 真的去读文件，读完一个进度走一格；歌读到能连着放算一格 */
+/**
+ * 真的去读文件，读完一个进度走一格；歌读到能连着放算一格。
+ * 只读开场和画壁要用的（封面、云、缩略图）；镜头画片等出了“入画”再在后台读（12/3 改，见 store.ts 的“预读”）。
+ */
 function usePreload() {
   const [progress, setProgress] = useState(0)
   useEffect(() => {
     // 从工作台回到画壁时这个组件会再挂一次，那时不用重读
     if (useStudio.getState().phase !== 'loading') return
     let alive = true
-    const urls = preloadUrls()
+    const urls = openingUrls()
     const total = urls.length + 1
     let done = 0
     const tick = () => {
       done++
       if (alive) setProgress(done / total)
     }
-    // A whole film has over a thousand drawings. Leave room for the audio and video requests.
     let next = 0
     const readBatch = async () => {
       while (alive && next < urls.length) {
         const url = urls[next++]
-        await fetch(url).then((r) => r.blob()).catch(() => undefined)
+        await fetchOnce(url)
         tick()
       }
     }
@@ -41,6 +43,7 @@ function usePreload() {
     }).then(tick)
     const started = performance.now()
     Promise.all([...jobs, songJob]).then(() => {
+      if (alive) startBackgroundLoading()
       // 读得太快时也让读取条露一下面
       const wait = Math.max(0, 900 - (performance.now() - started))
       window.setTimeout(() => {

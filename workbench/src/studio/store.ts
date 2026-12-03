@@ -3,7 +3,7 @@
 import { create } from 'zustand'
 import { layerTextureUrl } from '../film/images'
 import { FILM_FPS } from '../film/types'
-import { FILM_SECONDS, SLOTS, referenceTime, slotAt, slotByNumber } from './slots'
+import { FILM_SECONDS, SLOTS, referenceTime, slotAt, slotByNumber, type Slot } from './slots'
 
 /**
  * loading 读取中 → ready 等点击 → clouds 云聚合 → wall 画壁（选镜头）→ studio 工作台
@@ -56,6 +56,8 @@ interface StudioState {
   hidden: string[]
   /** 新手引导开着没有 */
   tour: boolean
+  /** 播放中这一镜的画片还没读完，停下来等 */
+  buffering: boolean
   setTime: (t: number) => void
   setPlaying: (p: boolean) => void
   selectLayer: (id: string | null) => void
@@ -75,6 +77,7 @@ export const useStudio = create<StudioState>((set, get) => ({
   revealing: null,
   hidden: [],
   tour: false,
+  buffering: false,
   setTime: (t) => {
     const time = Math.min(FILM_SECONDS - STEP, Math.max(0, t))
     // 换了镜头，选中的画片就不作数了
@@ -136,19 +139,80 @@ export function setMuted(muted: boolean) {
 /** 还没拆的镜头用的整片视频，由 Studio 挂上来 */
 export const filmVideo: { el: HTMLVideoElement | null } = { el: null }
 
-/** 要预读的文件：封面、云、缩略图、所有已拆镜头的画片 */
-export function preloadUrls(): string[] {
-  const urls = new Set<string>([COVER_URL, CLOUD_LEFT_URL, CLOUD_RIGHT_URL])
-  for (const slot of SLOTS) {
-    urls.add(thumbUrl(slot.number))
+// ───── 预读 ─────
+// 原来开场要把整片的画片（约 2,600 个文件、213 MB）全读完才出“入画”，网速慢要等很久（12/3 推送前复核提出，鹿鹿让改）。
+// 现在开场只等封面、云和画壁缩略图；画片在后台按片中顺序读，点进哪一镜就先读哪一镜；
+// 播放时这一镜还没读完就停下来等，歌也一起停，画面和歌词不会对不上。
+
+/** 开场必须读完的：封面、云、画壁缩略图 */
+export function openingUrls(): string[] {
+  return [COVER_URL, CLOUD_LEFT_URL, CLOUD_RIGHT_URL, ...SLOTS.map((s) => thumbUrl(s.number))]
+}
+
+const slotUrlCache = new Map<number, string[]>()
+/** 一镜要用的画片和逐格图 */
+function slotUrls(slot: Slot): string[] {
+  let urls = slotUrlCache.get(slot.number)
+  if (!urls) {
+    const set = new Set<string>()
     for (const l of slot.shot?.layers ?? []) {
       const texture = layerTextureUrl(l)
-      if (texture) urls.add(texture)
-      else if (l.kind === 'sequence') l.frames.forEach((u) => urls.add(u))
+      if (texture) set.add(texture)
+      else if (l.kind === 'sequence') l.frames.forEach((u) => set.add(u))
     }
+    urls = [...set]
+    slotUrlCache.set(slot.number, urls)
   }
-  return [...urls]
+  return urls
 }
+
+/** 开始读了的文件（同一个文件只读一次，正在读的就等同一个请求） */
+const loads = new Map<string, Promise<void>>()
+const loaded = new Set<string>()
+const queue: string[] = []
+let backgroundStarted = false
+
+/** 读一个文件放进浏览器缓存。读不到也算读完，不让播放一直等 */
+export function fetchOnce(url: string): Promise<void> {
+  let load = loads.get(url)
+  if (!load) {
+    load = fetch(url)
+      .then((r) => r.blob())
+      .catch(() => undefined)
+      .then(() => {
+        loaded.add(url)
+      })
+    loads.set(url, load)
+  }
+  return load
+}
+
+async function backgroundWorker() {
+  while (queue.length) {
+    const url = queue.shift()!
+    if (!loads.has(url)) await fetchOnce(url)
+  }
+}
+
+/** 开场读完以后，在后台按片中顺序读全部画片；同时只开 4 个请求，给画壁上的片段留出带宽 */
+export function startBackgroundLoading() {
+  if (backgroundStarted) return
+  backgroundStarted = true
+  for (const slot of SLOTS) queue.push(...slotUrls(slot).filter((u) => !loaded.has(u)))
+  for (let i = 0; i < 4; i++) backgroundWorker()
+}
+
+/** 这一镜插到最前面先读 */
+export function loadSlotFirst(slot: Slot) {
+  const urls = slotUrls(slot).filter((u) => !loads.has(u))
+  if (!urls.length) return
+  const first = new Set(urls)
+  const rest = queue.filter((u) => !first.has(u))
+  queue.splice(0, queue.length, ...urls, ...rest)
+  if (!backgroundStarted) startBackgroundLoading()
+}
+
+export const slotLoaded = (slot: Slot) => slotUrls(slot).every((u) => loaded.has(u))
 
 // ───── 一步步的动作 ─────
 /** 点了“入画”：云合拢盖满，换成画壁，再散开 */
@@ -175,6 +239,7 @@ export const REVEAL_DEMO = new URLSearchParams(location.search).has('reveal')
 /** 在画壁上点了一镜：打开工作台，停在这一镜第一格，不自动播（鹿鹿 12/2：自动播体验不好） */
 export function enterShot(number: number) {
   const slot = slotByNumber(number)
+  loadSlotFirst(slot)
   filmSong.pause()
   fadeTheme(0, 700, () => themeSong.pause())
   useStudio.setState({ phase: 'studio', time: slot.start, playing: false, cued: true, cinema: false, selectedLayer: null, hidden: [] })
@@ -210,6 +275,7 @@ export function endReveal() {
 
 /** 画壁上点“看整片”：从头全屏放 */
 export function watchFilm() {
+  loadSlotFirst(SLOTS[0])
   playSongAt(0)
   fadeTheme(0, 700, () => themeSong.pause())
   useStudio.setState({ phase: 'studio', time: 0, playing: true, cued: false, cinema: true, selectedLayer: null, revealing: null })
@@ -230,6 +296,9 @@ export function runClock() {
   let last = performance.now()
   let acc = 0
   let raf = 0
+  /** 歌是因为等画片才停的，读完要接着放 */
+  let waited = false
+  let lookedAt = -1
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop)
     const dt = (now - last) / 1000
@@ -238,6 +307,8 @@ export function runClock() {
     const video = filmVideo.el
     if (!s.playing) {
       acc = 0
+      waited = false
+      if (s.buffering) useStudio.setState({ buffering: false })
       if (!filmSong.paused) filmSong.pause()
       if (video) {
         if (!video.paused) video.pause()
@@ -246,6 +317,29 @@ export function runClock() {
         if (!slot.shot && Math.abs(video.currentTime - target) > 0.02 && !video.seeking) video.currentTime = target
       }
       return
+    }
+    // 换到新的一镜：这一镜和下一镜插到后台读取的最前面（先插下一镜，这一镜排在它前面）
+    const cur = slotAt(s.time)
+    if (cur.number !== lookedAt) {
+      lookedAt = cur.number
+      const next = SLOTS[SLOTS.indexOf(cur) + 1]
+      if (next) loadSlotFirst(next)
+      loadSlotFirst(cur)
+    }
+    // 这一镜的画片还没读完：停在这一格等，歌也停；读完从这一格接着放
+    if (!slotLoaded(cur)) {
+      acc = 0
+      if (!filmSong.paused) {
+        filmSong.pause()
+        waited = true
+      }
+      if (!s.buffering) useStudio.setState({ buffering: true })
+      return
+    }
+    if (s.buffering) useStudio.setState({ buffering: false })
+    if (waited) {
+      waited = false
+      playSongAt(s.time)
     }
     acc = Math.min(acc + dt, STEP * 4)
     let time = s.time
