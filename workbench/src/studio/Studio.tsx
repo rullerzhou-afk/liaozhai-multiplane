@@ -155,7 +155,8 @@ export function Studio() {
             src={FILM_VIDEO_URL}
             muted
             playsInline
-            preload="auto"
+            // 所有位置都拆好了，这段视频实际不会显示；不预读，免得每个访客白下 33 MB（12/3 部署前）
+            preload="none"
           />
           {/* 歌词题签：叠在画面最上面（鹿鹿 12/2） */}
           <LyricOverlay />

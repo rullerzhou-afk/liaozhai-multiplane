@@ -28,7 +28,7 @@
 ## Front end (`workbench/src/studio/`)
 
 - Components: `Opening`, `Wall` (the mural wall, one clip per shot), `Stage` (the paper stage), `Tracks` (the track panel), `CinemaBar`, `LyricOverlay`, `Credits`, `Tour`.
-- Shot list `slots.ts`: 50 shot numbers in 49 positions (shot 8 is merged into shot 7). Every position has a layered shot and is rendered live. A muted copy of the animatic is shown only where no layered shot exists, which no longer happens, but the page still preloads it.
+- Shot list `slots.ts`: 50 shot numbers in 49 positions (shot 8 is merged into shot 7). Every position has a layered shot and is rendered live. A muted copy of the animatic is shown only where no layered shot exists, which no longer happens; the page does not preload it and loads it only if needed.
 - Mural wall clips: `clipRevisions` in `store.ts` says which `assets/studio/clips-v<N>/` folder each shot plays. After a new full-film version, export clips for the changed shots and update this table.
 - Languages: English and Chinese, English by default; the choice is kept in `localStorage` under `studio-lang`. Text lives in `i18n.ts`, `copy.ts` and `lyrics.ts`.
 - Fonts: open fonts, subset to the characters used, in `src/studio/fonts/`. After changing lyrics or interface text, the subsets must be rebuilt, or new characters will be missing.
