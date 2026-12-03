@@ -54,6 +54,8 @@ export function ShotView({ shot, frame, dpr, reportReady = true, children }: { s
       dpr={dpr ?? [1, 2]}
       gl={{ preserveDrawingBuffer: true, antialias: true }}
       camera={{ fov: FOV_DEG, near: 1, far: 5000, position: [cam.x, cam.y, cam.z] }}
+      // 尺寸一变马上重新量。默认要等尺寸停下 50 毫秒才量，“只看片”放大那 0.5 秒里画面会一直停在小尺寸（12/3）
+      resize={{ debounce: 0 }}
     >
       <color attach="background" args={['#111']} />
       {children}

@@ -452,7 +452,8 @@ export const Stage = memo(function Stage({ shot, frame, spreadOn, slotKey, activ
   const spread = useMemo(() => shot?.spread && spreadOn
     ? { factor: shot.spread, ref: shot.camera(shot.frames - 1) } : undefined, [shot, spreadOn])
   return (
-    <Canvas flat frameloop={shot ? 'demand' : 'always'} dpr={[1, 2]} camera={{ fov: 35, near: 1, far: 20000 }} onPointerMissed={() => useStudio.getState().selectLayer(null)}>
+    // resize：尺寸一变马上重新量，拆开演示放大那 0.5 秒里画面不停在小尺寸（默认要等尺寸停下 50 毫秒才量，12/3）
+    <Canvas flat frameloop={shot ? 'demand' : 'always'} dpr={[1, 2]} camera={{ fov: 35, near: 1, far: 20000 }} resize={{ debounce: 0 }} onPointerMissed={() => useStudio.getState().selectLayer(null)}>
       <color attach="background" args={['#1a1714']} />
       {children}
       <Suspense fallback={null}>{shot ? <Scene shot={shot} frame={frame} spread={spread} active={active} /> : <PlaceholderScene slotKey={slotKey} />}</Suspense>
