@@ -1,0 +1,59 @@
+# Build the workbench from this repository and publish it with GitHub Pages.
+# The site opens on the film (studio.html is also served as index.html);
+# the working tools (film breakdown and director's classroom) are at tools.html.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.30.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: workbench/pnpm-lock.yaml
+      - name: Install
+        working-directory: workbench
+        run: pnpm install --frozen-lockfile
+      - name: Build (copies the assets the pages load, type-checks, bundles)
+        working-directory: workbench
+        run: pnpm build
+      - name: Open the site on the film
+        working-directory: workbench/dist
+        run: |
+          mv index.html tools.html
+          cp studio.html index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: workbench/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 1800000
