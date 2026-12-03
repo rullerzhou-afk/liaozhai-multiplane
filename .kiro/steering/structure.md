@@ -1,27 +1,43 @@
-# 目录与命名
+# Folders and naming
 
-## 目录
+## Folders
 
-| 位置 | 内容 |
+| Path | Contents |
 | --- | --- |
-| `README.md` | 项目介绍（英文） |
-| `character-gallery.html` | 封面与设定集，浏览器直接打开 |
-| `assets/characters/` | 人物定稿与单张造型 |
-| `assets/scenes/` | 场景、群像、封面和镜头画稿的定稿 |
-| `assets/motion/` | 工作台用到的动作帧（抠图结果） |
-| `assets/LICENSE.md` | 美术授权说明与 AI 生成声明 |
-| `workbench/` | 工作台网页应用 |
-| `.kiro/` | steering 与 spec |
+| `README.md` | Project introduction (English) |
+| `character-gallery.html` | Covers and character gallery; open it directly in a browser |
+| `assets/characters/` | Final character sheets and single character designs |
+| `assets/scenes/` | Final scenes, group scenes, covers and shot paintings, plus the temple background the director's classroom loads |
+| `assets/motion/` | Motion frames (cut-outs) used by the director's classroom |
+| `assets/layers/` | Plates for the film shots: usually one folder per shot, `s<NN>-<description>/`; the workbench loads the WebP files |
+| `assets/studio/` | Per-shot clips for the mural wall (`clips-v<N>/`), the two songs, the cover and opening clouds, and the AI animatic `film-v6.mp4` |
+| `assets/LICENSE.md` | Art licence and AI-generation disclosure |
+| `workbench/` | The web app: `src/film/` film breakdown, `src/studio/` front end, `src/scene/` and `src/shots/` director's classroom, `scripts/` sync, screenshots and frame-by-frame export |
+| `.kiro/` | Steering and specs |
 
-制作过程中的草稿、记录、脚本和检查图保存在作者本地，不随公开仓库发布。
+Records, prompts, production scripts, check images, versions the pages no longer load and the full-film renders are kept locally by the authors and are not published with the repository. Files the pages load are published even when they are still drafts awaiting approval.
 
-## 素材命名
+## Asset naming
 
-- 文件名用小写英文和连字符。
-- 正式文件：设定板和场景用 `<主体>-final.png`，单张人物造型用 `<主体>-character-design-confirmed.png`。
-- 确认后原样复制为正式文件，不为改文件名重新生图。
-- 旧稿一律保留，不覆盖。新内容用新版本号。
+- File names use lowercase English and hyphens.
+- Final files: `<subject>-final.png` for sheets and scenes, `<subject>-character-design-confirmed.png` for single character designs.
+- An approved draft is copied byte for byte to its final name. Images are never regenerated just to rename them.
+- Old versions are kept, never overwritten. New content gets a new version number. This repository holds only the versions the pages load; the rest stay in the authors' local archive.
 
-## 动作素材命名
+## Layer naming
 
-- 抠图帧在 `cutout-v<N>/frames/` 下，`walk-00.png` 起按播放顺序编号。
+Examples: `assets/layers/s22-cloud-windows/`, `assets/layers/s13-guard-lamp/`.
+
+- Plates and frame sequences have descriptive names: `cloud.webp`, `fig-w1-morning/` (one folder per frame sequence).
+- Finishing passes never overwrite the original; they add a version suffix:
+  - Edge clean-up: `-v2/`, `-v3/`, `-v4/` for shots 13, 20 and 22 (for example `fig-w1-morning-v4/`), and `-edge-v1/`, `-edge-v2/` for the later batch (for example `s02-temple-walk/man-video-edge-v1/`).
+  - Upscaling: `-sr-v1` is the upscaler's raw output and `-sr-v2` is the colour-corrected result that shots use. Suffixes can stack, for example `scholar-v3-sr-v2/`.
+- The version named in a shot's code is that shot's current version. Older versions stay in the authors' local archive for frame-by-frame comparison and rollback.
+
+## Clip naming
+
+- Clips: `assets/studio/clips-v<N>/shot-<NN>.mp4` with a `.webp` poster of the same name. The version number follows the full-film version. A new version holds only the shots that changed; unchanged shots keep playing from older folders.
+
+## Motion naming
+
+- Cut-out frames are in `cutout-v<N>/frames/`, numbered in playback order from `walk-00.png`.

@@ -1,28 +1,38 @@
-# 分工与调度
+# Roles and workflow
 
-## 流程
+## Working together (since December)
 
-1. 鹿鹿提出需求或做决定。
-2. Kiro 把需求拆成单张图或单件事。互不依赖的图可以分开并行，每张单独验收。
-3. 生成结果和记录保存在作者本地。视频抽帧和抠图由 Kiro 直接用本地脚本完成。
-4. Kiro 独立复核。不合格就在同一单里返工，说明哪里不对。
-5. Kiro 把结果展示给鹿鹿，等她确认。
-6. 鹿鹿确认后，Kiro 按素材流程的“确认后同步”更新定稿和文档。
+The project lead may assign work directly to Kiro or to other AI coding assistants. They all work in the same folder, so:
 
-## 复核
+- **Check the current state before taking over**, not just what was said in chat: `git status` and recent commits for uncommitted work, and the local record of the latest full-film version (which version is current, who made it, its status).
+- **One writer per set of files at a time.** Say which files you will touch before starting. If someone else is editing a file or has uncommitted changes, ask the project lead first; do not overwrite them or commit them along with your own.
+- **Every full-film version records who made it.** Some early versions did not, and finding out later meant going through session logs.
+- **Commit the code and assets of each full-film version** when it is made, after asking the project lead. Once, a batch of changes stayed uncommitted while later versions were built on top of it. For a day the front end showed uncommitted files, and it was hard to tell who had changed what and whether it had been approved.
+- **Reviewing someone else's work is read-only**: write your own review notes; do not change their check data, clips, code or assets.
 
-不只看生成方的回报，Kiro 自己核对：
+## Art workflow
 
-- 重新计算尺寸、SHA-256 和漂移数值。
-- 打开新图，和源图或基准并排看。
-- 确认改动范围：只多了约定的文件，定稿文件的哈希没变，文档、网页等没被改。
+1. The project lead states a need or makes a decision.
+2. Kiro splits it into single images or single tasks. Independent images can run in parallel, and each is accepted on its own.
+3. Results and their records are stored locally. Frame extraction and cut-outs are done with local scripts.
+4. Kiro reviews independently. If something fails, it is reworked in the same task with a note on what is wrong.
+5. Kiro shows the result to the project lead and waits for her approval.
+6. After approval, Kiro follows "After approval" in `art-pipeline.md` to update finals and documents.
 
-## 向鹿鹿汇报
+## Review
 
-- 在对话里直接展示新图，附上对照用的基准图，不只给文件路径。
-- 说明这是待确认稿、改了什么、检查数值和已知瑕疵。
-- 只有鹿鹿明确确认后，才同步为定稿。
+Do not rely only on the other party's report; check for yourself:
 
-## 异常
+- Recompute sizes, SHA-256 hashes and drift values. For a full film, recheck its hash and the frame-by-frame comparison.
+- Open the new image or film and compare it side by side with the source, the reference or the previous version.
+- Confirm the scope: only the agreed files were added, final files keep their hashes, and documents and pages were not changed.
 
-- 生成失败、额度不足、网络异常时，如实报告现象和原因，等鹿鹿决定。不换路线，不改网络、代理或系统配置。
+## Reporting to the project lead
+
+- Show the new image or comparison in the conversation, with the reference next to it, not just a file path.
+- Say that it is a draft awaiting approval, what changed, the check values and any known flaws.
+- Only when the project lead explicitly says "final", "approved" or "usable" does it become final. "OK, commit" agrees to a commit; it is not an approval.
+
+## When something fails
+
+- If generation fails, credits run out or the network misbehaves, report what happened and why, and wait for the project lead. Do not switch routes, and do not change network, proxy or system settings.

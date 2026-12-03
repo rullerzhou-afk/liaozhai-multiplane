@@ -1,46 +1,76 @@
-# 项目概况
+# Product overview
 
-## 作品
+## The work
 
-Kiroween 2026 参赛作品，赛道 Resurrection。做一个网页上的 3D 多层摄影工作台，内容是《聊斋志异·画壁》的原创改编。观众既能看到动画成片，也能看到背后的工艺：摄影机怎么运动、画层在什么深度、人物锚点怎么定、逐帧动作怎么连成动画。
+A Kiroween 2026 entry, track Resurrection. An original adaptation of *Hua Bi* ("The Painted Wall") from Pu Songling's *Strange Tales from a Chinese Studio*, made to revive the multiplane camera technique of traditional animation.
 
-截止时间：2026-12-04 14:00 Pacific Time，即北京时间 12 月 5 日 06:00，不延期。时间有限，范围上宁可少而完整。
+Since 2026-11-22 the work is a complete short film shown together with the craft behind it:
 
-比赛规则已于 2026-11-07 核对。几条直接影响做法的：
-- 2026 年评分五项等权：Potential Impact、Technological Implementation、Design、Innovation/Idea、Presentation。
-- 全部提交材料都要英文。
-- 视频公开上传 YouTube，不用未授权的音乐。
-- 网址要可用到 2027-01-30。
-- 从旧项目搬来的代码要披露。
-- AI 美术：赛事规则没有专门条款。对外照实说明美术由 AI 生成。
+- **The film**: 2 min 18 s. A song plays over it as narration. There is no lip sync and no dialogue.
+- **The paper stage**: the same shot, with the plates standing at their depths in 3D and the camera moving among them. Below both is a track panel in the style of a compositing timeline. Viewers can see how each shot was built from layered plates and filmed by the camera.
 
-## 项目总账
+The first plan put the film above the stage. In `studio.html` the two sit side by side: the camera view on the left, the stage on the right.
 
-- 项目的决定和每项素材的状态记在负责人维护的本地总账里，不随公开仓库发布。公开仓库的 README 只介绍作品。
-- 新的决定先写进总账，再按决定动手。和总账冲突时，以用户当轮的明确指示为准，并同步改总账。
-- 未决定的事项列在总账的“待讨论的问题”一节。不要把候选方案当成已决定的方案执行。
+Deadline: 2026-12-04 14:00 Pacific Time (2026-12-05 06:00 Beijing time), with no extensions. Prefer a smaller scope done completely.
 
-## 人员与称呼
+The contest rules were checked on 2026-11-07. The points that shape the work:
 
-- **鹿鹿**：项目负责人。美术确认、范围取舍和其他决定由她拍板。
-- **Kiro**：统筹、写文档、开发工作台、复核素材。
-- 美术由 AI 图像和视频工具生成，由鹿鹿给出要求并挑选、确认。
+- The 2026 judging criteria are weighted equally: Potential Impact, Technological Implementation, Design, Innovation/Idea, Presentation.
+- All submitted materials must be in English.
+- The video is uploaded publicly to YouTube and uses no unlicensed music.
+- The URL must stay available until 2027-01-30.
+- Code carried over from older projects must be disclosed.
+- AI art: the rules have no specific clause. We state plainly that the art is AI-generated.
 
-## 已定的范围取舍
+## How the film is made
 
-- 孟龙潭首版不出场，不为他制作任何素材。
-- 作品做成“导演小教室”小游戏：用户从预设机位里选一个，录制一段，再把几段拼接成自己的动画。机位不能拖动。
-- 开发分三个阶段：跑通寺庙场景（到 11/14）、充实画中世界与揭晓（到 11/25）、收尾提交（到 12/3）。
-- 更多角度、导出视频、自由拖动机位算余量，第三阶段前有时间再做。
-- 场景分三个：寺庙·入画前、画中仙境、寺庙·出画后。用户先选场景再选机位，盘发只出现在出画后。
-- 画中那一段先只做朱孝廉走（横向跟拍）；含光引路与金甲使者搜查列入余量。
-- 镜头画面加老电影质感，七项效果的滑杆是导演小游戏的一环，由用户自己调。
+1. **Storyboard.** We fixed the shots: framing, camera direction and timing against the song.
+2. **Animatic.** From our own character, scene and prop designs we made an AI-generated animatic to set the timing and the camera. In the code it is referred to as "v6".
+3. **Rebuild on the multiplane stage.** Each shot is rebuilt from separate plates (backgrounds, characters, props, light and shade), placed at depth and filmed frame by frame by the workbench camera. The plates come from our approved designs, from new images made for the shot, and from frames of the animatic.
+4. **Finishing.** Cut-out edges are cleaned, enlarged layers are upscaled and colour-corrected, and shots are graded so that cuts match. The full film is then rendered from the workbench shot by shot.
 
-## 语言与授权
+## Status (2026-12-03)
 
-- 交流和项目文档用中文。演示视频、项目介绍和测试说明在提交前另写英文版。
-- 代码采用 AGPL-3.0；项目美术素材采用 CC BY-SA 4.0，说明见 `assets/LICENSE.md`。
-- 美术由 AI 生成，对外照实说明，不说成手绘。生成记录由作者保存，主办方需要时可以提供。
-- 外部参考图不是项目美术，图片文件不进公开仓库。
-- `.kiro/` 必须提交在仓库根目录，比赛要求，不能写进 `.gitignore`。
-- 仓库会公开。仓库里的文件不写本机绝对路径、账号、密钥或私有配置。
+- The film has 50 shot numbers. Shot 8 is merged into shot 7, so the front end has 49 positions. All of them are rebuilt as layered shots and rendered live in the browser.
+- The front end (`workbench/studio.html`) has the opening, the mural wall, the paper stage, the track panel, the lyrics and the credits. The interface is available in English and Chinese, with English as the default.
+- The director's classroom from phase 1 stays available as a tab in `workbench/index.html`.
+- Still to do: a fresh clone must build, deployment to GitHub Pages, the English video, description and testing notes, and the project lead's final review of the film.
+
+## Project ledger
+
+- Decisions and the status of every asset are kept in a ledger that the project lead maintains locally. It is not published with the repository. The public README only introduces the work.
+- New decisions go into the ledger first and are acted on after that. If something conflicts with the ledger, the user's explicit instruction in the current turn wins, and the ledger is updated to match.
+- Open questions are listed in the ledger. Do not carry out a candidate option as if it had been decided.
+
+## People
+
+- **The project lead** decides art approval, scope and everything else.
+- **Kiro** coordinates, writes documentation and reviews work. Kiro built the phase 1 workbench (the director's classroom), the layered-film framework (`workbench/src/film/`) and a set of the shots.
+- **Other AI coding assistants** also worked on shots, full-film versions and the front end, on assignments from the project lead.
+- The art was generated with AI image and video tools. The project lead set the requirements and selected and confirmed the results.
+
+## Scope decisions
+
+- Meng Longtan does not appear, and no assets are made for him.
+- There is no English cover of the song. The English interface shows an English translation next to the Chinese lyrics (decided 2026-12-02).
+- The film keeps its original bright look in every shot. The darker "divine" treatment is used only on cover B (decided 2026-11-27).
+- End cards, the title and black screens are added by script, not generated.
+
+### Phase 1 decisions (2026-11-07, replaced by the film form on 2026-11-22)
+
+Kept for the record; the work no longer follows them:
+
+- The work was a "director's classroom" game: pick a preset camera, record a take, then join takes into your own animation.
+- Development had three phases (to 11/14, 11/25 and 12/3).
+- There were three scenes, the temple before, the painted world and the temple after, and only the scholar's walk was planned inside the painting.
+- The camera view had an old-film look with seven sliders for the user. All of this is still in the director's classroom tab and was not removed.
+
+## Language and licences
+
+- The team works and keeps its documents in Chinese. The demo video, the project description and the testing notes get English versions before submission. This public `.kiro/steering/` is in English.
+- Code: AGPL-3.0. Project art: CC BY-SA 4.0, see `assets/LICENSE.md`.
+- The fonts shipped with the front end are open fonts (LXGW WenKai, Source Han Serif, Libre Baskerville, under the SIL Open Font License). They are subset and renamed, and kept with their licence texts in `workbench/src/studio/fonts/`.
+- The art is AI-generated and we say so. It is never described as hand-painted. Generation records are kept by the authors and can be given to the contest organisers on request.
+- External reference images are not project art, and their files are not in the repository.
+- `.kiro/` must be committed at the repository root (a contest requirement) and must not be listed in `.gitignore`.
+- The repository is public. Files in it contain no local absolute paths, accounts, keys or private configuration.

@@ -1,47 +1,64 @@
-# 以往项目的经验
+# Lessons
 
-鹿鹿此前做过两个网页角色项目（Three.js 街景与角色动画、棋盘概念图），以下是对本项目有用、在那边实际验证过的做法。2026-11-07 整理。标“未做过”的在那边没有先例，本项目要自己试。
+Two parts: lessons from this project (2026-11-28 to 12-03), and lessons from the project lead's earlier projects (collected 2026-11-07).
 
-## 演示视频
+## From this project
 
-- **逐帧录屏**：用 Playwright 起无头 Chrome，往页面注入假时钟，接管 `performance.now`、`Date`、`requestAnimationFrame` 和定时器。每帧推进 1/fps 秒再截图，最后用 ffmpeg 拼接。截图慢不影响画面快慢，网页源码也不用改。每个镜头写成一份 JSON，记录视口、帧率、鼠标移动与点击、录制时才加的 CSS（用来藏界面）、网络请求替换。鼠标画在页面里，点击时出一个小圆圈。本项目的 12fps 时钟基于 `performance.now`，可以直接被假时钟接管。
-- **坑**：
-  - 点正在动的目标容易点空，改用快捷键加画点击圈。
-  - 藏掉界面后画布没铺满，推近时会露边。
-  - 剪音乐要在小节头接。
-  - 2 倍清晰度时一帧约 1.3 秒，录一分钟要半小时以上。
-  - 随机种子要固定，每次录出来才一样。
-- **原则**：只演已经做好的功能。
-- **未做过**：3 分钟英文解说视频，以前只做过 25 秒左右的无配音短片。
+- **Colour when splicing**: workbench screenshots are sRGB PNGs; encode them as BT.709 and tag the colour space. Two full-film versions were encoded as untagged BT.601, and once spliced into the BT.709 film the whole picture shifted colour. The render script was fixed on 2026-12-02.
+- **The upscaler changes colour**: it brightens by 2–4 levels and adds about 5% saturation, so every upscaled layer needs a colour-correction pass (see "Finishing" in `art-pipeline.md`).
+- **Leave the workbench alone while rendering**: editing files in `workbench/` or running the sync during a render makes the dev server hot-reload and reset the page to frame 0. It happened once: the last 5 frames of shot 1 were rendered as frame 0.
+- **Compare frame by frame after re-rendering**: copied frames must decode identically to the previous version and the audio packets must match; replaced frames are compared with the new PNGs. Looking at a few screenshots misses wrong frames.
+- **Check characters against the character sheet at full size**: on 2026-11-28 the same kind of mistake happened three times while layering one sequence: the eyes in a character clip turned into large cartoon eyes, Hanguang's top was changed to a long robe from a second-hand description, and a character layer had three feet. The project lead caught all three. Judging from thumbnails or from a description of the sheet misses these.
+- **Concept art is not a final frame**: approved concept images are references and are not cut straight into shots.
+- **Check what was already asked for before grading**: shot 45's brightening and moonlight were the project lead's request, and a colour-matching report nearly graded them back towards the animatic. Read the code comments first, then measure frame by frame.
+- **Commit with each version**: a batch of changes stayed uncommitted while later versions were built on top of it, and afterwards it was hard to tell who changed what and whether it had been approved. Commit the code and assets of each full-film version when it is made (after asking the project lead).
+- **"OK, commit" is not an approval**: asset status changes only on "final", "approved" or "usable".
+- **Stop preview servers after use**: the front end keeps playing music in the background. When checking is done, stop the dev server and close the browser tab.
 
-## 英文版
+## From earlier projects
 
-- **选语言的顺序**：网址 `?lang=en|zh` → localStorage → 浏览器首选语言是否以 zh 开头。结果写到 `<html lang>` 上。
-- **文字放在一处**：中文和英文各一份字典，英文缺的项用中文顶上。
-- **英文比中文长**：按钮文字控制在约 16 个字母以内，窄屏允许折行或只留图标；撇号用直的 `'`，因为截过的字体子集可能不带弯撇号。
-- **英文名**：先查有没有不好的意思再定。
+The project lead previously built two web character projects (a Three.js street scene with character animation, and a board of concept images). Below are practices that were proven there and are useful here. Items marked "not done before" have no precedent there and must be tried in this project.
 
-## 部署
+### Demo video
 
-- **Cloudflare Pages Direct Upload**：
-  - 用 `npx wrangler@<固定版本>`，显式写 `--branch main`，防止发成预览。
-  - 授权失效时，由鹿鹿自己在浏览器里登录。
-  - 只上传白名单里的文件。
-  - 绑定域名前先问鹿鹿，只加需要的那一条记录。
-- **缓存**：自定义域名上，静态资源曾被缓存 4 小时，新页面配上了旧样式。解决办法是在文件名或地址里带内容哈希。Vite 构建出来的文件名本身带哈希，但 `index.html` 不能被长缓存。
-- **验收清单**：
-  - 各个地址都返回 200，下载内容与本地哈希一致。
-  - 控制台没有报错，没有意外的 CDN 请求。
-  - 手机宽度（390 像素）下没有横向溢出。
-  - 逐项交互截图。证据不全的地方写明缺什么。
-- **未做过**：GitHub Pages 和 GitHub Actions。
+- **Frame-by-frame screen recording**: start headless Chrome with Playwright and inject a fake clock that takes over `performance.now`, `Date`, `requestAnimationFrame` and timers. Advance 1/fps seconds per frame, take a screenshot, and join the frames with ffmpeg. Slow screenshots do not change the speed of the picture, and the page source needs no changes. Each shot is a JSON file with the viewport, frame rate, mouse moves and clicks, CSS added only while recording (to hide the interface), and network request overrides. The mouse is drawn in the page, with a small circle on click. The director's classroom's 12 fps clock is based on `performance.now`, so the fake clock can take it over directly; film shots have their own frame-by-frame export (`render-film-shot.mjs`) and need no fake clock.
+- **Pitfalls**:
+  - Clicking a moving target often misses; use a keyboard shortcut and draw the click circle instead.
+  - After hiding the interface the canvas may not fill the frame, and edges show when the camera pushes in.
+  - Cut music on the downbeat of a bar.
+  - At 2× resolution one frame takes about 1.3 seconds, so one minute takes over half an hour to record.
+  - Fix the random seed so every recording comes out the same.
+- **Principle**: only demonstrate features that are finished.
+- **Not done before**: a 3-minute English narrated video. Earlier projects only made silent clips of about 25 seconds.
 
-## 规则核对
+### English version
 
-Kiroween 的规则已于 2026-11-07 核对，结果记在本地总账的“参赛信息”一节。
+- **Language order**: URL `?lang=en|zh`, then localStorage, then whether the browser's preferred language starts with zh. Write the result to `<html lang>`.
+- **Keep text in one place**: one dictionary each for Chinese and English; missing English entries fall back to Chinese.
+- **English runs longer than Chinese**: keep button labels to about 16 letters, allow wrapping or icon-only buttons on narrow screens, and use straight apostrophes `'`, because a subset font may lack curly ones.
+- **English names**: check for unwanted meanings before choosing.
 
-- **记录方式**：
-  - 写明查看日期和官方链接，用表格列时间、组队、工具要求、评分、提交材料。
-  - 表述含糊的地方写“需向主办方确认”，两种做法都备上，不擅自认定。
-  - 只查看，不报名、不付费、不上传。
-- **对外表述**：守住诚实的边界。参考过的画风不说是首创，预设的内容不说成实时生成。本项目的美术由 AI 生成，介绍里要照实写。
+### Deployment
+
+- **Cloudflare Pages Direct Upload**:
+  - Use `npx wrangler@<pinned version>` with an explicit `--branch main` so it does not publish a preview.
+  - When authorisation expires, the project lead signs in herself in the browser.
+  - Upload only whitelisted files.
+  - Ask the project lead before binding a domain, and add only the one record needed.
+- **Caching**: on a custom domain, static assets were once cached for 4 hours and new pages loaded old styles. Put a content hash in file names or URLs. Vite's built file names already carry hashes, but `index.html` must not be cached long.
+- **Acceptance checklist**:
+  - Every URL returns 200 and the downloaded content matches the local hash.
+  - No console errors and no unexpected CDN requests.
+  - No horizontal overflow at phone width (390 px).
+  - A screenshot of every interaction. Where evidence is incomplete, say what is missing.
+- **Not done before**: GitHub Pages and GitHub Actions.
+
+### Checking the rules
+
+The Kiroween rules were checked on 2026-11-07; the results are in the "Contest information" section of the local ledger.
+
+- **How to record**:
+  - Note the date checked and the official links, and use a table for dates, teams, tool requirements, judging and required materials.
+  - Where wording is unclear, write "to confirm with the organisers" and prepare for both readings; do not decide on your own.
+  - Only read: do not register, pay or upload.
+- **Public statements**: stay inside honest limits. A borrowed style is not claimed as original, and prepared content is not described as generated live. The art in this project is AI-generated, and the description says so.
