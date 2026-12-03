@@ -54,10 +54,11 @@
 
 ## Deployment
 
-- **Not deployed yet.** Task 9 of the phase 1 spec (Cloudflare Pages) was never done.
-- The public URL will be GitHub Pages, built from `workbench/` by GitHub Actions in the public repository, because the contest asks for public source on GitHub and this keeps the site and the repository together. The URL must stay available until 2027-01-30.
+- **Live since 2026-12-03 at https://painted-wall.rullerzhou.com/** (GitHub Pages with a custom subdomain). Task 9 of the phase 1 spec (Cloudflare Pages) was dropped in favour of this.
+- `.github/workflows/pages.yml` in the public repository builds `workbench/` with GitHub Actions on every push to `main` and publishes `workbench/dist/`. It serves `studio.html` as `index.html` and renames the tools page to `tools.html`; the files in the repository keep their names. GitHub Pages was chosen because the contest asks for public source on GitHub and this keeps the site and the repository together. The URL must stay available until 2027-01-30, so the subdomain's DNS record has to stay too.
+- The custom domain is set in the repository's Pages settings, not with a `CNAME` file (a workflow deployment ignores that file). Its DNS record is a CNAME to the GitHub Pages host, not proxied, so that GitHub can issue the HTTPS certificate.
 - The build output is `workbench/dist/` with `base: './'`, so relative paths work under any sub-path.
-- GitHub refuses files over 100 MB. The full rendered film is larger than that, so it cannot go into the repository as is. The front end plays per-shot clips and renders shots live; before deploying, check which videos it actually needs and the total size.
+- GitHub refuses files over 100 MB. The full rendered film is larger than that, so it cannot go into the repository as is. The site carries only what the pages load (per-shot clips and plates); the full rendered film is not part of it.
 - Deployment involves accounts and credentials. Explain the plan first and wait for the project lead's approval.
 
 ## Production scripts

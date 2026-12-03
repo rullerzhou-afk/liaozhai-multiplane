@@ -34,7 +34,8 @@ The contest rules were checked on 2026-11-07. The points that shape the work:
 - The film has 50 shot numbers. Shot 8 is merged into shot 7, so the front end has 49 positions. All of them are rebuilt as layered shots and rendered live in the browser.
 - The front end (`workbench/studio.html`) has the opening, the mural wall, the paper stage, the track panel, the lyrics and the credits. The interface is available in English and Chinese, with English as the default.
 - The director's classroom from phase 1 stays available as a tab in `workbench/index.html`.
-- Still to do: a fresh clone must build, deployment to GitHub Pages, the English video, description and testing notes, and the project lead's final review of the film.
+- The site is live at https://painted-wall.rullerzhou.com/. A fresh clone builds: the deployment builds from a fresh checkout on every push. Phones get a simplified layout.
+- Still to do: the English video, description and testing notes, and the project lead's final review of the film.
 
 ## Project ledger
 

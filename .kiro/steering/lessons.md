@@ -51,7 +51,11 @@ The project lead previously built two web character projects (a Three.js street 
   - No console errors and no unexpected CDN requests.
   - No horizontal overflow at phone width (390 px).
   - A screenshot of every interaction. Where evidence is incomplete, say what is missing.
-- **Not done before**: GitHub Pages and GitHub Actions.
+- **GitHub Pages with GitHub Actions** (first done 2026-12-03):
+  - On a free plan the repository must be public before Pages can be turned on.
+  - Set the Pages source to GitHub Actions before the first push of the workflow; until then the Pages API returns 404.
+  - Set a custom domain in the Pages settings. A workflow deployment ignores a `CNAME` file in the repository.
+  - Keep the DNS record unproxied (DNS only), or GitHub cannot issue the certificate. Turn on Enforce HTTPS once it is issued.
 
 ### Checking the rules
 

@@ -6,19 +6,21 @@ The story is an original adaptation of *Hua Bi* ("The Painted Wall") from Pu Son
 
 The multiplane camera is a shooting setup, not a drawing medium. This project does not claim to reproduce the whole cel production process. It rebuilds the camera stand in the browser and shoots a 2 min 18 s film on it.
 
+**Live site: https://painted-wall.rullerzhou.com/** (best on a computer; phones get a simplified layout).
+
 ## What you can see
 
-Start the app as described under [Tech](#tech) and open `studio.html`:
+Open the [live site](https://painted-wall.rullerzhou.com/), or start the app as described under [Tech](#tech) and open `studio.html`:
 
 1. **The mural wall.** Every shot of the film hangs on a long wall, grouped by chapter. Rest on a picture to see it move; choose one to open it on the camera stand.
 2. **The camera stand.** The left half shows what the camera films. The right half shows the same frame from outside: each painting is a separate plate at its own depth, with the camera in front. Turn the stand to see the stack from the side.
 3. **One row per plate.** The track panel lists the plates from nearest to farthest. Hide a plate to see what was behind it, in the camera view and on the stand.
-4. **Take it apart.** Open `studio.html?reveal` to see a short animation that pulls the plates of a shot apart in depth and puts them back.
+4. **Take it apart.** Open `studio.html?reveal` and choose a shot to see a short animation that pulls the plates of a shot apart in depth and puts them back.
 5. **Watch only.** Play the whole film with its song, with the lyrics shown on title slips in Chinese, and in English as well when the interface is in English.
 
 The interface is in English by default and can be switched to Chinese. A few plate names in the track panel are still shown in Chinese only.
 
-`index.html` holds the working tools: the **film breakdown** (every shot with its camera view and its 3D layout, frame by frame) and the **director's classroom** from phase 1 (pick a preset camera, record takes, join them into your own animation, with an optional old-film look).
+`index.html` ([tools.html](https://painted-wall.rullerzhou.com/tools.html) on the live site) holds the working tools: the **film breakdown** (every shot with its camera view and its 3D layout, frame by frame) and the **director's classroom** from phase 1 (pick a preset camera, record takes, join them into your own animation, with an optional old-film look).
 
 ## How the film was made
 
@@ -33,7 +35,7 @@ Work in progress for the Kiroween 2026 deadline. All 49 shot positions of the fi
 
 Known limitations right now:
 
-- The site is not deployed yet. Run it locally as described below.
+- On phones the camera stand is simplified: the side panel is hidden, and with the phone held sideways only the play bar and a one-line note are left below the two views. The full stand and track panel are meant for a computer. The phone layout has been checked in a browser at phone sizes, not yet on real devices.
 - The working tools in `index.html` (film breakdown and director's classroom) and the gallery page have Chinese text only.
 - The full rendered film is not in this repository: it is larger than GitHub's 100 MB file limit. The front end plays per-shot clips and renders every shot live instead.
 
@@ -54,6 +56,8 @@ pnpm dev
 ```
 
 Then open `http://localhost:5173/studio.html` for the film and the camera stand, or `http://localhost:5173/` for the working tools. `pnpm dev` and `pnpm build` first copy the assets the pages load from `assets/` into `workbench/public/assets/`.
+
+The live site is built and published by `.github/workflows/pages.yml` (GitHub Actions and GitHub Pages) on every push to `main`. It serves `studio.html` as the home page and the working tools as `tools.html`.
 
 ## Art
 
