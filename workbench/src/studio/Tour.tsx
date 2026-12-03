@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useCopy } from './copy'
 import { slotAt } from './slots'
 import { useStudio } from './store'
+import { isPhone } from './phone'
 
 const SEEN_KEY = 'studio-tour-v1'
 const FORCE = new URLSearchParams(location.search).has('tour')
@@ -85,6 +86,8 @@ export function Tour() {
   useEffect(() => {
     if (open || autoShown || phase !== 'studio' || cinema || revealing) return
     if (!FORCE && seen()) return
+    // 手机上不自己弹出来：说明卡是照电脑屏幕排的（12/3）
+    if (isPhone()) return
     const timer = window.setTimeout(() => {
       const s = useStudio.getState()
       if (s.phase !== 'studio' || s.cinema || s.revealing) return

@@ -29,6 +29,9 @@ const COPY = {
     showPlate: (n: string) => `Show “${n}” again`,
     hiddenNote: 'Hidden on the stand and in the camera view while you look around. “Watch only” still plays the full film with every plate.',
     guide: 'How to use',
+    // 手机上（12/3）：摄影台用手指转；轨道和说明在电脑上才完整
+    capStagePhone: 'Camera stand · drag to turn, pinch to zoom',
+    phoneNote: 'Open this on a computer for the full stand and tracks.',
     tourNext: 'Next',
     tourBack: 'Back',
     tourSkip: 'Skip',
@@ -94,6 +97,8 @@ const COPY = {
     showPlate: (n: string) => `重新显示“${n}”`,
     hiddenNote: '摄影台和镜头画面里先藏起来了，方便看。点“只看片”放整部短片时，所有画片照常都在。',
     guide: '怎么用',
+    capStagePhone: '多层摄影台 · 拖动旋转，双指缩放',
+    phoneNote: '在电脑上打开，能看到完整的摄影台和轨道。',
     tourNext: '下一步',
     tourBack: '上一步',
     tourSkip: '跳过',

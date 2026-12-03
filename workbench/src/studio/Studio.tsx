@@ -18,6 +18,7 @@ import { Credits } from './Credits'
 import { useCopy } from './copy'
 import { Tour, TourButton } from './Tour'
 import { LyricOverlay } from './LyricOverlay'
+import { usePhone } from './phone'
 
 function useKeys() {
   useEffect(() => {
@@ -125,6 +126,7 @@ export function Studio() {
     [shot, hidden, cinema],
   )
   const c = useCopy()
+  const phone = usePhone()
   const cued = useStudio((s) => s.cued)
   const revealing = useStudio((s) => s.revealing)
   // 整屏的拆开演示：摄影台铺满，其余收起来
@@ -134,7 +136,8 @@ export function Studio() {
       <header className="st-bar">
         <b>{title}</b>
         <span>{tr.t('subtitle')}</span>
-        <TourButton className="st-guide" />
+        {/* 引导的说明卡是照电脑屏幕排的，手机上不放 */}
+        {!phone && <TourButton className="st-guide" />}
         <Credits className="st-credits" />
         <LangSwitch />
       </header>
@@ -182,7 +185,7 @@ export function Studio() {
             </Stage>
           </div>
         ))}
-        <div className="st-cap">{shot ? tr.t('capStage') : tr.t('capStageHold')}</div>
+        <div className="st-cap">{shot ? (phone ? c.capStagePhone : tr.t('capStage')) : tr.t('capStageHold')}</div>
         {shot?.spread && (
           <label className="st-spread">
             <input type="checkbox" checked={spreadOn} onChange={(e) => useStudio.setState({ spread: e.target.checked })} />
@@ -205,6 +208,8 @@ export function Studio() {
           </button>
         )}
       </section>
+      {/* 只在手机上显示（studio.css 管） */}
+      <p className="st-phone-note">{c.phoneNote}</p>
       <section className="st-tracks">
         <Tracks now={now} />
       </section>

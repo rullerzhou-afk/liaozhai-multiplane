@@ -34,6 +34,8 @@ button:disabled { cursor: default; opacity: 0.4; }
 .st {
   --bar: 40px;
   --tracks: clamp(250px, 36vh, 380px);
+  /* 手机上轨道上面那行提示的高度，电脑上没有 */
+  --note: 0px;
   position: fixed;
   inset: 0;
   background: var(--bg);
@@ -57,7 +59,7 @@ button:disabled { cursor: default; opacity: 0.4; }
 .st-monitor {
   position: absolute;
   top: var(--bar);
-  height: calc(100% - var(--bar) - var(--tracks));
+  height: calc(100% - var(--bar) - var(--tracks) - var(--note));
   width: 50%;
   background: #0b0908;
   container-type: size;
@@ -792,16 +794,25 @@ body.cb-idle, body.cb-idle * { cursor: none !important; }
 }
 
 @media (max-width: 680px) {
-  .wall-head { grid-template-columns: 1fr auto; gap: 8px; padding: 12px 16px; }
+  /* 手机竖着拿（12/3）：顶上的按钮后来加多了，一行放不下，挪到标题下面自己换行 */
+  .wall-head { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px 16px; }
   .wall-title h1 { font-size: 25px; }
   .wall-title p { display: none; }
-  .wall-actions { grid-column: 2; grid-row: 1; gap: 8px; }
-  .wall-watch { padding: 7px 10px; }
-  .wall-lead { grid-column: 1 / -1; grid-row: 2; font-size: 12px; white-space: normal; }
+  .wall-actions { grid-column: 1; grid-row: 2; flex-wrap: wrap; gap: 8px; }
+  .wall-modes button { padding: 6px 10px; }
+  .wall-watch { padding: 7px 12px; }
+  .wall-lead { grid-column: 1; grid-row: 3; font-size: 12px; white-space: normal; }
   .wall-title.en h1 { font-size: 20px; }
   .wall-body { padding: 0 16px 28px; }
   .wall-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 145px), 1fr)); }
   .wall-play-clip { min-height: 32px; }
+  /* 长卷：一格按屏幕宽来算，旁边露出下一格的边，看得出还能往右划 */
+  .wall.mode-scroll .wall-body { --card-w: calc(100vw - 112px); --card-h: calc(var(--card-w) * 9 / 16); padding-left: 12px; }
+  .wall.mode-scroll .wall-chapter h2 { padding: 14px 6px; font-size: 18px; }
+  /* 段落导航：放不下就横着划，进度条收起来 */
+  .wall-nav { overflow-x: auto; scrollbar-width: none; padding: 6px 10px 10px; }
+  .wall-nav button { flex: none; }
+  .wall-progress { display: none; }
 }
 
 /* ───── 新手引导 ───── */
@@ -860,3 +871,87 @@ body.cb-idle, body.cb-idle * { cursor: none !important; }
 @keyframes tour-drag { from { transform: translateX(-38px); } to { transform: translateX(38px); } }
 @media (prefers-reduced-motion: reduce) { .tour-gesture i { animation: none; } .tour-hole, .tour-card, .tour-cut { transition: none; } }
 .st-tag3d.off { opacity: 0.75; font-style: italic; }
+
+/* ───── 手机（12/3 鹿鹿：“按三条改”）─────
+   数和 phone.ts 的 PHONE_QUERY 一样：竖着拿是窄屏，横着拿是矮屏。
+   手机上能看片、能转摄影台；完整的轨道和说明留给电脑，轨道上面一行字告诉人。 */
+.st-phone-note { display: none; }
+@media (max-width: 680px), (max-height: 500px) {
+  .st-bar > span { display: none; }
+  .st-phone-note {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: var(--tracks);
+    height: var(--note);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    font-size: 11.5px;
+    line-height: 1.3;
+    text-align: center;
+    color: var(--dim);
+    background: var(--panel-2);
+    border-top: 1px solid var(--line);
+    transition: opacity 0.4s ease;
+  }
+  .st.is-full .st-phone-note, .st.is-reveal .st-phone-note { opacity: 0; pointer-events: none; }
+  /* 播放条：逐帧和镜头名收起来，剩下的放不下就横着划 */
+  .tk-transport { gap: 6px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; }
+  .tk-transport > * { flex: none; }
+  .tk-transport > .tk-gap { flex: 1; }
+  .tk-step, .tk-shot { display: none; }
+  .tk-btn { white-space: nowrap; }
+  .tk-btn:not(.tk-play) { padding: 0 9px; }
+  .tk-time { margin-left: 2px; font-size: 14px; }
+  .tk-body { grid-template-columns: minmax(0, 1fr); }
+  .tk-inspect { display: none; }
+  .tk-row, .tk-layers { grid-template-columns: 132px minmax(0, 1fr); }
+  /* 名字后面的“画片”“题签”这类小字收起来，把地方让给名字 */
+  .tk-pick span, .tk-label > span:not(.tk-eye-gap) { display: none; }
+  /* 只看片的控制条：时间和“回到摄影台”不折行，Esc 提示收起来（手机没有键盘） */
+  .cb { padding: 24px 12px 12px; }
+  .cb-row { gap: 8px; }
+  .cb-time { white-space: nowrap; font-size: 12px; }
+  .cb-back { white-space: nowrap; padding: 0 10px; }
+  .cb-back kbd { display: none; }
+}
+/* 竖着拿：镜头画面在上、占满宽，摄影台在中间，轨道在下面。
+   又窄又矮的（小手机横着拿，比如 667×375）不叠，走下面横屏的版面（12/3 推送前复核提出） */
+@media (max-width: 680px) and (min-height: 501px) {
+  .st {
+    --cam: calc(100vw * 9 / 16);
+    --note: 28px;
+    --tracks: max(190px, calc(100dvh - var(--bar) - var(--cam) * 2 - var(--note)));
+  }
+  .st-bar { gap: 8px; padding: 9px 10px 0; }
+  /* 竖屏放不下：循环本镜收起来 */
+  .tk-toggle { display: none; }
+  .tk-transport { gap: 5px; }
+  .tk-btn:not(.tk-play) { padding: 0 8px; }
+  .st-bar b { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 15px; letter-spacing: 0.12em; }
+  .st-shot { width: 100%; height: var(--cam); border-right: 0; border-bottom: 1px solid var(--line); }
+  .st.is-full .st-shot { border-bottom: 0; }
+  .st-stage { left: 0; top: calc(var(--bar) + var(--cam)); width: 100%; height: calc(100% - var(--bar) - var(--cam) - var(--note) - var(--tracks)); }
+}
+/* 横着拿：两个画面照旧左右并排，轨道只留播放条 */
+@media (max-height: 500px) {
+  .st { --tracks: 42px; --note: 24px; }
+  /* 画壁：顶栏收紧，副题和说明收起来；长卷只排一行，格子按屏幕高来算 */
+  .wall-head { gap: 16px; padding: 8px 16px; }
+  .wall-title p, .wall-lead { display: none; }
+  .wall-title h1 { font-size: 24px; }
+  .wall-title.en h1 { font-size: 19px; }
+  .wall-modes button, .wall-music { padding: 5px 10px; }
+  .wall-watch { padding: 6px 12px; }
+  .wall.mode-scroll .wall-body { --card-h: calc(100dvh - 190px); --card-w: calc(var(--card-h) * 16 / 9); --stagger: 0px; margin: 8px 0; }
+  /* 说明收起来以后，按钮还靠右 */
+  .wall-actions { justify-self: end; }
+  .wall.mode-scroll .wall-grid { grid-template-rows: auto; }
+  .wall.mode-scroll .wall-chapter h2 { padding: 12px 6px; font-size: 18px; }
+  .wall-nav { overflow-x: auto; scrollbar-width: none; padding: 4px 16px 8px; }
+  .wall-nav button { flex: none; }
+  .wall-progress { display: none; }
+}
