@@ -35,9 +35,9 @@ The interface is in English by default and can be switched to Chinese. A few pla
 
 ## Status
 
-Work in progress for the Kiroween 2026 deadline. All 49 shot positions of the film are rebuilt as layered shots and render live in the browser. Some shots are still being reviewed and may change.
+Submitted to Kiroween 2026 (track: Resurrection) on 2026-12-04. All 49 shot positions of the film are rebuilt as layered shots and render live in the browser. The repository and the live site stay as submitted while the contest is judged.
 
-Known limitations right now:
+Known limitations:
 
 - On phones the camera stand is simplified: the side panel is hidden, and with the phone held sideways only the play bar and a one-line note are left below the two views. The full stand and track panel are meant for a computer. The phone layout has been checked in a browser at phone sizes, not yet on real devices.
 - The working tools in `index.html` (film breakdown and director's classroom) and the gallery page have Chinese text only.

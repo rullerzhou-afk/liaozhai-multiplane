@@ -29,13 +29,13 @@ The contest rules were checked on 2026-11-07. The points that shape the work:
 3. **Rebuild on the multiplane stage.** Each shot is rebuilt from separate plates (backgrounds, characters, props, light and shade), placed at depth and filmed frame by frame by the workbench camera. The plates come from our approved designs, from new images made for the shot, and from frames of the animatic.
 4. **Finishing.** Cut-out edges are cleaned, enlarged layers are upscaled and colour-corrected, and shots are graded so that cuts match. The full film is then rendered from the workbench shot by shot.
 
-## Status (2026-12-03)
+## Status (2026-12-04)
 
 - The film has 50 shot numbers. Shot 8 is merged into shot 7, so the front end has 49 positions. All of them are rebuilt as layered shots and rendered live in the browser.
 - The front end (`workbench/studio.html`) has the opening, the mural wall, the paper stage, the track panel, the lyrics and the credits. The interface is available in English and Chinese, with English as the default.
 - The director's classroom from phase 1 stays available as a tab in `workbench/index.html`.
 - The site is live at https://painted-wall.rullerzhou.com/. A fresh clone builds: the deployment builds from a fresh checkout on every push. Phones get a simplified layout.
-- Still to do: the English video, description and testing notes, and the project lead's final review of the film.
+- Submitted to Kiroween 2026 on 2026-12-04, with the English video, description and testing notes. Until the winners are announced (around 2027-02-03), the repository and the live site stay as submitted: nothing is pushed and the site is not redeployed. Further work goes into a fork.
 
 ## Project ledger
 
