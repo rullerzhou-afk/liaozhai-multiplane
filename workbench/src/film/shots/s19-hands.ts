@@ -7,7 +7,8 @@ import type { FilmShot } from '../types'
 import { FULL, at, dirOf, frameUrls, plate, type Box } from './kit'
 const dir = dirOf('s19-hands')
 const L = data.layers
-const HV = L['hands-video']
+// 12-04 她的手改成放平的左手（鹿鹿 12/4 确认的首尾帧重跑的视频），抠图照原来的取法存成 hands-palm-video；原来那套是 L['hands-video']
+const HV = L['hands-palm-video']
 const Z = { sky: 0, her: 10, his: 11, clasped: 12 }
 export const s19Hands: FilmShot = {
   id: 's19-hands',

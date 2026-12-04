@@ -205,6 +205,27 @@
     -137.3,
     -80.0
    ]
+  },
+  "hands-palm-video": {
+   "dir": "hands-palm-video-sr-v2",
+   "frames": 20,
+   "fps": 12,
+   "box": [
+    0.0,
+    0.0,
+    2560.0,
+    1440.0
+   ],
+   "source": "local record",
+   "source_sha256": "d16fc79da7fe616212d6f86c2104868d3e054e4d0e184fd3930c9169f8a584f6",
+   "t0": 0.5,
+   "speed": 1.6,
+   "first_frame_color_diff": 101.82,
+   "drift_px": [
+    -406.8,
+    0.0
+   ],
+   "dir_before_sr": "hands-palm-video-edge-v1"
   }
  },
  "her_arm_dir": [

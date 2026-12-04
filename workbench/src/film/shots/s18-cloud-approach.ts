@@ -13,7 +13,9 @@ export const s18CloudApproach: FilmShot = {
   layers: [
     plate(dir, 'over-shoulder', '书生肩后的云景', 'over-shoulder-mineral-v2.webp', fullBox, 0),
     // 12-03 鹿鹿说人物太糊：换成 AI 放大模型放大到画面像素大小、再把颜色拉回原样的版本，原来是 flight-edge-v1
-    exposedSequence(dir, 'flight', '飞近伸手的含光', data.flight, 7, 'flight-sr-v2'),
+    // 12-04 她伸的手改成放平的左手（鹿鹿 12/4 确认的图做首尾帧重跑的视频），本地脚本照原来的路线摆好，
+    // 同样去边、放大、校色。原来那套是 data.flight + 'flight-sr-v2'
+    exposedSequence(dir, 'flight', '飞近伸手的含光', data['flight-palm'], 7, 'flight-palm-sr-v2'),
     plate(dir, 'cloud', '遮住披帛的前云', 'front-cloud-mineral-v2.webp', fullBox, 14),
   ],
 }

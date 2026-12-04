@@ -25,7 +25,7 @@ export const CLOUD_RIGHT_URL = 'assets/studio/cloud-right.webp'
 export const THEME_SONG_URL = 'assets/studio/theme-song.m4a#t=2.06'
 export const FILM_SONG_URL = 'assets/studio/film-song.mp3'
 export const FILM_VIDEO_URL = 'assets/studio/film-v6.mp4'
-const clipRevisions: Record<number, number> = { 1: 20, 2: 18, 5: 20, 6: 20, 7: 19, 9: 20, 10: 21, 11: 14, 13: 20, 17: 17, 18: 20, 19: 20, 20: 20, 21: 20, 22: 17, 23: 20, 24: 20, 25: 20, 26: 20, 27: 20, 30: 20, 31: 20, 33: 6, 34: 20, 35: 20, 36: 21, 37: 21, 39: 18, 40: 20, 41: 20, 42: 20, 43: 19, 44: 20, 45: 14, 46: 15, 47: 18, 48: 18 }
+const clipRevisions: Record<number, number> = { 1: 20, 2: 18, 5: 20, 6: 20, 7: 19, 9: 20, 10: 21, 11: 14, 13: 20, 17: 17, 18: 23, 19: 23, 20: 20, 21: 20, 22: 17, 23: 20, 24: 20, 25: 20, 26: 20, 27: 20, 30: 20, 31: 20, 33: 6, 34: 20, 35: 20, 36: 21, 37: 21, 39: 18, 40: 20, 41: 20, 42: 20, 43: 19, 44: 20, 45: 14, 46: 15, 47: 18, 48: 18 }
 const clipBase = (n: number) => `assets/studio/clips-v${clipRevisions[n] ?? 5}/shot-${String(n).padStart(2, '0')}`
 export const clipUrl = (n: number) => `${clipBase(n)}.mp4`
 export const thumbUrl = (n: number) => `${clipBase(n)}.webp`
