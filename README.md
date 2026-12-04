@@ -10,9 +10,9 @@ The multiplane camera is a shooting setup, not a drawing medium. This project do
 
 **Live site: https://painted-wall.rullerzhou.com/** (best on a computer; phones get a simplified layout).
 
-**Demo video (2 min 57 s): https://www.youtube.com/watch?v=dxkXj5Mj09g**
+**Demo video (2 min 57 s): https://www.youtube.com/watch?v=AyWHD2tEPV8**
 
-<a href="https://www.youtube.com/watch?v=dxkXj5Mj09g"><img src="https://img.youtube.com/vi/dxkXj5Mj09g/maxresdefault.jpg" width="640" alt="Demo video on YouTube: the cover with the title 画壁 · The Painted Wall and the line Multiplane camera, rebuilt in the browser"></a>
+<a href="https://www.youtube.com/watch?v=AyWHD2tEPV8"><img src="https://img.youtube.com/vi/AyWHD2tEPV8/maxresdefault.jpg" width="640" alt="Demo video on YouTube: the cover with the title 画壁 · The Painted Wall and the line Multiplane camera, rebuilt in the browser"></a>
 
 ## What you can see
 
